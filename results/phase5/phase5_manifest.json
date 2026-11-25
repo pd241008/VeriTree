@@ -1,0 +1,180 @@
+{
+  "phase": 5,
+  "description": "Full benchmark suite vs all baselines (DaRE, HedgeCut, DeltaBoost, Lin et al., FUTURE)",
+  "checkpoints": {
+    "higgs": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/higgs_binned_uint8.bin",
+      "sha256": "f6c7e053fd6b1d3f9e96201f1bd5fd512e3a98e0c82668832637a44ee9fc9119",
+      "shape_sha256": "820bd24ef60a8af1e2bfb1e65fa7e44dbbc99d2dbef236f9f1e8b53804d7aad3"
+    },
+    "covertype": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/covertype_binned_uint8.bin",
+      "sha256": "81d6f66b389162ec33e7ff48192ff7df166bf30108a8ab8b6c814d3695f40463",
+      "shape_sha256": "6873853203b600b7824e710f69801f62761827133f38f66705b7d61cb0ff3d94"
+    },
+    "adult": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/adult_binned_uint8.bin",
+      "sha256": "b036409b3dc9ad159f3f6bf73365a7590e76187ff5a3168d10389147d83360f5",
+      "shape_sha256": "7f208a5ba1ab97a5193fc1367a45168da1a58bd21a92973f53edcdfd592d7afa"
+    },
+    "creditcard": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/creditcard_binned_uint8.bin",
+      "sha256": "32d53aa6ef44aa59dc03f726be962f42f55de911726a504d6eabb0b5e2cb8797",
+      "shape_sha256": "d578ceaccf261541155d69dd6f208861d515ac97c71a5a2163ffa73a17974e10"
+    },
+    "unsw_nb15": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/unsw_nb15_binned_uint8.bin",
+      "sha256": "c2235e75e6726fe464c62e5f4fbbb2f27c0b46b5fc0e83cd28aa95d5c5b262c3",
+      "shape_sha256": "0bad31c2728f7a135187596963237a87617f4916494a58aab994319ff5d6594f"
+    },
+    "california_housing": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/california_housing_binned_uint8.bin",
+      "sha256": "fabd1da4a65c8fb4b734547137e417b77aed15d08c4c6cfef7a5fddeec6a6d2b",
+      "shape_sha256": "2183dce7f81a6935583b45c14166ef5329488e426d2f6c4aaa0bd37ad4766cf0"
+    },
+    "yearpredictionmsd": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/yearpredictionmsd_binned_uint8.bin",
+      "sha256": "bce0257c2be16e880292f050105e9fa49a1cd104e3bb7f1bc6f44c5a8f64b872",
+      "shape_sha256": "3e21d8bb33b4c6b3610d6477feb097307fcc9a94eb9ffa98abb33157404d0f74"
+    },
+    "susy": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/susy_binned_uint8.bin",
+      "sha256": "df0a984fc05adad6bce3a15390ca2be0ceb6ff47b0c48504dccafa907e5b889b",
+      "shape_sha256": "42520fc8a61d58878bebafcb2ce4481371f2fbc6d370450519160c6ff2d5d059"
+    },
+    "bank_marketing": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/bank_marketing_binned_uint8.bin",
+      "sha256": "49be64704a6bcba0ecd3f04328c65b4a5425539be544c57471cf85abab9e1fb1",
+      "shape_sha256": "39a4f77bf51debd75e5cdaacc19442728a42a072da669020f99fff6c9a2c86c8"
+    },
+    "diabetes": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/diabetes_binned_uint8.bin",
+      "sha256": "a467207d66b3b378571b895aa952269c416a33c2592b270b8a1c3cddbc7c55d8",
+      "shape_sha256": "96502fcce22b96a0df716793e2efa42edb64eaf9407189bc3208a7fde35f6089"
+    },
+    "epsilon": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/epsilon_binned_uint8.bin",
+      "sha256": "a61be591e7227067ce58de243ab86f8f01a36a8e281108f49bc852a6002e56fd",
+      "shape_sha256": "f1bd88118434e27a3adbacb275df8d44f5b440076b40f5cfa697ba13f982dc7f"
+    },
+    "cicids2017": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/cicids2017_binned_uint8.bin",
+      "sha256": "c129845c3cd88994c0e23d9c4399b7d87206e94604eeeb4d264e7f2d718b42bd",
+      "shape_sha256": "8720030e3a4610177b73b35dc0bc52bc74f3bf95e03094d960d4122c1615d877"
+    },
+    "nsl_kdd": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/nsl_kdd_binned_uint8.bin",
+      "sha256": "15b2926881d42bab8e1a5cf00165aa1e37914655c7de8ea8e35cc45f06736c37",
+      "shape_sha256": "79e979fb54aa7920e87d1ecea39814411c75f3b7a078ee6161b8d51e3ea92645"
+    },
+    "rta": {
+      "bin_path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/checkpoints/rta_binned_uint8.bin",
+      "sha256": "01567a4d21d5b452a957a41048423fe63dcdc5b350b8baf30aa0ba05ac777f60",
+      "shape_sha256": "d09519169226738b89834034c5995dcb616b62ea830ebafdc010192cfdf69fd9"
+    }
+  },
+  "curves": {
+    "higgs": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/higgs_curve.json",
+      "sha256": "b43c5ee278c956ef0aacd8d0e73bcdc967e3d46dbe541cf6f37fb607ff927a96"
+    },
+    "covertype": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/covertype_curve.json",
+      "sha256": "8dcdda976890db42819afef71660d0f74a87a72d9e11880d0b26a9ceec1fdf58"
+    },
+    "adult": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/adult_curve.json",
+      "sha256": "1f6452ae2721663ea7a332cfac1a3ae5fb5d4d0ab6fa0f21ed14b559da4e7c97"
+    },
+    "creditcard": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/creditcard_curve.json",
+      "sha256": "48ce3046da4ac6d04d79ac4c5ed09c52421e21026fc413f946c7612771743e59"
+    },
+    "unsw_nb15": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/unsw_nb15_curve.json",
+      "sha256": "8308d9bfd6fc151f28432d6f471b5fc9668ad25080ad6c073e2b0728c5d1f840"
+    },
+    "california_housing": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/california_housing_curve.json",
+      "sha256": "f8702f03cf6c2c6e1db38708e5d652bcf718141e66d49f8dbc52f6b59ec20a9c"
+    },
+    "yearpredictionmsd": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/yearpredictionmsd_curve.json",
+      "sha256": "ccba9107d555da5fe5b7f6b93fe64292a2a8fc0dba6653871c26ae11481bf4cb"
+    },
+    "susy": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/susy_curve.json",
+      "sha256": "481e8ff33ac43d792a9bf89fe1d02dd749112d2f30d258404bcdf8ef2a7ad1e7"
+    },
+    "bank_marketing": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/bank_marketing_curve.json",
+      "sha256": "b6e88ebf881496b056553e7d12766acbe2f540ceead6e28aa446faaadf5b85e2"
+    },
+    "diabetes": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/diabetes_curve.json",
+      "sha256": "ddf8502b1ca1054b9e376b590f1e2bf7e07fa8b403eeb003b158bc1b309a1d8b"
+    },
+    "epsilon": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/epsilon_curve.json",
+      "sha256": "a84b6f2eb998071c26fba7dd44a863a40c723a92618da64f1b088941ad99c546"
+    },
+    "cicids2017": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/cicids2017_curve.json",
+      "sha256": "5e07e800e2089f25472fd86ed525a9a74205c9fd4a3a278af01644e7f06c08e8"
+    },
+    "nsl_kdd": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/nsl_kdd_curve.json",
+      "sha256": "492c5807728c4fc5422ddbedd37b11a35bed6dd44ffdd21fa74d0f6bcbfd10f8"
+    },
+    "rta": {
+      "path": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/curves/rta_curve.json",
+      "sha256": "74099bdf91ec66b5f961315f1ae784933697f5ef6db5f7133f12d660d68b7df8"
+    }
+  },
+  "results": {
+    "higgs": {
+      "sha256": "pending"
+    },
+    "covertype": {
+      "sha256": "pending"
+    },
+    "adult": {
+      "sha256": "pending"
+    },
+    "creditcard": {
+      "sha256": "pending"
+    },
+    "unsw_nb15": {
+      "sha256": "pending"
+    },
+    "california_housing": {
+      "sha256": "pending"
+    },
+    "yearpredictionmsd": {
+      "sha256": "pending"
+    },
+    "susy": {
+      "sha256": "pending"
+    },
+    "bank_marketing": {
+      "sha256": "pending"
+    },
+    "diabetes": {
+      "sha256": "pending"
+    },
+    "epsilon": {
+      "sha256": "pending"
+    },
+    "cicids2017": {
+      "sha256": "pending"
+    },
+    "nsl_kdd": {
+      "sha256": "pending"
+    },
+    "rta": {
+      "sha256": "pending"
+    }
+  },
+  "seed": 42,
+  "results_sha256": "6398d713c8d210344de2c46d4945eb6cb7c051009120b81ee16b1734df654e57"
+}

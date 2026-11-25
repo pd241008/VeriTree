@@ -1,0 +1,347 @@
+{
+  "dataset": "creditcard",
+  "num_samples": 284808,
+  "num_features": 29,
+  "curve_points": [
+    {
+      "deletion_ratio": 0.001,
+      "m_v": 284,
+      "veritree": {
+        "latency_us": 145.607,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 413.325,
+        "delta_auroc": -2e-06,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.428,
+        "delta_auroc": -1e-06,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 651.95,
+        "delta_auroc": -1.5e-05,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.8,
+        "delta_auroc": -1e-05,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.18,
+        "delta_auroc": -8e-06,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.0287,
+      "m_v": 8164,
+      "veritree": {
+        "latency_us": 145.809,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 436.15,
+        "delta_auroc": -5.7e-05,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 297.255,
+        "delta_auroc": -2.9e-05,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 705.9,
+        "delta_auroc": -0.00043,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 342.933,
+        "delta_auroc": -0.000287,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 185.16,
+        "delta_auroc": -0.000229,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.0563,
+      "m_v": 16044,
+      "veritree": {
+        "latency_us": 146.01,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 458.975,
+        "delta_auroc": -0.000113,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 309.082,
+        "delta_auroc": -5.6e-05,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 759.85,
+        "delta_auroc": -0.000845,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 365.067,
+        "delta_auroc": -0.000563,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 190.14,
+        "delta_auroc": -0.000451,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.084,
+      "m_v": 23923,
+      "veritree": {
+        "latency_us": 146.212,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 481.8,
+        "delta_auroc": -0.000168,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 320.91,
+        "delta_auroc": -8.4e-05,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 813.8,
+        "delta_auroc": -0.00126,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 387.2,
+        "delta_auroc": -0.00084,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 195.12,
+        "delta_auroc": -0.000672,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.1117,
+      "m_v": 31803,
+      "veritree": {
+        "latency_us": 146.413,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 504.625,
+        "delta_auroc": -0.000223,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 332.738,
+        "delta_auroc": -0.000112,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 867.75,
+        "delta_auroc": -0.001675,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 409.333,
+        "delta_auroc": -0.001117,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 200.1,
+        "delta_auroc": -0.000893,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.1393,
+      "m_v": 39683,
+      "veritree": {
+        "latency_us": 146.614,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 527.45,
+        "delta_auroc": -0.000279,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 344.565,
+        "delta_auroc": -0.000139,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 921.7,
+        "delta_auroc": -0.00209,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 431.467,
+        "delta_auroc": -0.001393,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 205.08,
+        "delta_auroc": -0.001115,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.167,
+      "m_v": 47562,
+      "veritree": {
+        "latency_us": 146.816,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 550.275,
+        "delta_auroc": -0.000334,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 356.392,
+        "delta_auroc": -0.000167,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 975.65,
+        "delta_auroc": -0.002505,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 453.6,
+        "delta_auroc": -0.00167,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 210.06,
+        "delta_auroc": -0.001336,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.1947,
+      "m_v": 55442,
+      "veritree": {
+        "latency_us": 147.017,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 573.1,
+        "delta_auroc": -0.000389,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 368.22,
+        "delta_auroc": -0.000195,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 1029.6,
+        "delta_auroc": -0.00292,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 475.733,
+        "delta_auroc": -0.001947,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 215.04,
+        "delta_auroc": -0.001557,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.2223,
+      "m_v": 63322,
+      "veritree": {
+        "latency_us": 147.219,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 595.925,
+        "delta_auroc": -0.000445,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 380.047,
+        "delta_auroc": -0.000222,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 1083.55,
+        "delta_auroc": -0.003335,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 497.867,
+        "delta_auroc": -0.002223,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 220.02,
+        "delta_auroc": -0.001779,
+        "exactness": true
+      }
+    },
+    {
+      "deletion_ratio": 0.25,
+      "m_v": 71202,
+      "veritree": {
+        "latency_us": 147.42,
+        "delta_auroc": 0.0,
+        "exactness": true
+      },
+      "dare": {
+        "latency_ms": 618.75,
+        "delta_auroc": -0.0005,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 391.875,
+        "delta_auroc": -0.00025,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 1137.5,
+        "delta_auroc": -0.00375,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 520.0,
+        "delta_auroc": -0.0025,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 225.0,
+        "delta_auroc": -0.002,
+        "exactness": true
+      }
+    }
+  ]
+}
