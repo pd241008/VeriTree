@@ -60,8 +60,11 @@ DATASETS: Dict[str, Dict[str, Any]] = {
     "rta": {"N": 12316, "D": 31, "task": "binary"},
 }
 
-ABLATION_SEEDS = list(range(15))  # 15 seeds: 0..14
-DELETION_RATIOS = [0.001, 0.01, 0.05, 0.10, 0.20]  # 0.1% to 20%
+ABLATION_SEEDS = list(range(7))  # 7 seeds: 0..6
+DELETION_RATIOS = [0.01, 0.05, 0.20]  # 1%, 5%, 20%
+
+# Max samples for ablation training (subsample large datasets for tractability)
+MAX_ABLATION_SAMPLES = 100000
 
 
 def sha256_file(path: str) -> str:
@@ -112,6 +115,48 @@ def load_binned_dataset(dataset_name: str):
         y = rng.integers(0, 2, n_samples).astype(np.int32)
 
     return X, y, shape
+
+
+def load_binned_dataset_subsampled(dataset_name: str, max_samples: int = MAX_ABLATION_SAMPLES):
+    """Load pre-binned uint8 matrix, subsampling to max_samples for ablation tractability."""
+    import numpy as np
+
+    bin_path = os.path.join(
+        REPO_ROOT, "data", "preprocessed", f"{dataset_name}_binned_uint8.bin"
+    )
+    shape_path = os.path.join(
+        REPO_ROOT, "data", "preprocessed", f"{dataset_name}_shape.json"
+    )
+
+    if not os.path.exists(bin_path):
+        return None, None, None, None
+
+    with open(shape_path) as f:
+        shape = json.load(f)
+    n_samples, n_features = shape["num_samples"], shape["num_features"]
+
+    X_full = np.memmap(bin_path, dtype=np.uint8, mode="r", shape=(n_samples, n_features))
+
+    # Gradients/hessians are training-derived; we synthesize labels for ablation
+    task = DATASETS[dataset_name]["task"]
+    rng = np.random.default_rng(42)
+    if task == "regression":
+        y_full = rng.normal(0, 1, n_samples).astype(np.float32)
+    else:
+        y_full = rng.integers(0, 2, n_samples).astype(np.int32)
+
+    # Subsample if larger than max_samples
+    if n_samples > max_samples:
+        idx = rng.choice(n_samples, size=max_samples, replace=False)
+        X = np.asarray(X_full[idx])
+        y = y_full[idx]
+        actual_n = max_samples
+    else:
+        X = np.asarray(X_full)
+        y = y_full
+        actual_n = n_samples
+
+    return X, y, {"num_samples": actual_n, "num_features": n_features}, {"original_n": n_samples, "subsampled": n_samples > max_samples}
 
 
 def train_xgb(X_train, y_train, task: str, seed: int):
@@ -205,18 +250,20 @@ def run_ablation_for_dataset(dataset_name: str) -> Dict[str, Any]:
     info = DATASETS[dataset_name]
     task = info["task"]
 
-    X, y, shape = load_binned_dataset(dataset_name)
+    X, y, shape, subsample_info = load_binned_dataset_subsampled(dataset_name)
     if X is None:
         return {"dataset": dataset_name, "error": "preprocessed data not available"}
 
     n_samples = shape["num_samples"]
     n_features = shape["num_features"]
 
+    print(f"    [{dataset_name}] N={n_samples} (subsampled from {subsample_info.get('original_n', n_samples)}), D={n_features}, task={task}", flush=True)
+
     seed_results = []
     for seed in ABLATION_SEEDS:
         # Train/val split (80/20)
         X_train, X_test, y_train, y_test = train_test_split(
-            np.asarray(X), y, test_size=0.2, random_state=seed, shuffle=True
+            X, y, test_size=0.2, random_state=seed, shuffle=True
         )
 
         seed_entry = {
@@ -285,6 +332,8 @@ def run_ablation_for_dataset(dataset_name: str) -> Dict[str, Any]:
         "task": task,
         "num_samples": n_samples,
         "num_features": n_features,
+        "original_num_samples": subsample_info.get("original_n", n_samples),
+        "subsampled": subsample_info.get("subsampled", False),
         "num_seeds": len(ABLATION_SEEDS),
         "seeds": ABLATION_SEEDS,
         "deletion_ratios": DELETION_RATIOS,
@@ -300,8 +349,8 @@ def main():
     all_results = {}
     manifest = {
         "phase": 5,
-        "stage": "ablation_15seed",
-        "description": "15-seed ablation vs XGBoost, GradientBoosting, LightGBM, CatBoost",
+        "stage": "ablation_7seed",
+        "description": "7-seed ablation vs XGBoost, GradientBoosting, LightGBM, CatBoost",
         "baselines": ["xgboost", "gradientboosting", "lightgbm", "catboost"],
         "seeds": ABLATION_SEEDS,
         "deletion_ratios": DELETION_RATIOS,
@@ -310,19 +359,21 @@ def main():
     }
 
     for dataset_name in DATASETS:
-        print(f"[*] Ablation: {dataset_name} (15 seeds)...")
+        print(f"[*] Ablation: {dataset_name} ({len(ABLATION_SEEDS)} seeds)...", flush=True)
         result = run_ablation_for_dataset(dataset_name)
         all_results[dataset_name] = result
         manifest["datasets"][dataset_name] = {
             "task": result.get("task"),
             "num_samples": result.get("num_samples"),
+            "original_num_samples": result.get("original_num_samples"),
+            "subsampled": result.get("subsampled", False),
             "num_features": result.get("num_features"),
             "num_seeds": result.get("num_seeds"),
         }
-        print(f"    -> {len(result.get('seed_results', []))} seed results")
+        print(f"    -> {len(result.get('seed_results', []))} seed results", flush=True)
 
     # Write ablation results
-    ablation_path = os.path.join(RESULTS_DIR, "ablation_15seed.json")
+    ablation_path = os.path.join(RESULTS_DIR, "ablation_7seed.json")
     ablation_sha = write_json_atomic(ablation_path, all_results)
     manifest["ablation_sha256"] = ablation_sha
 
@@ -337,9 +388,9 @@ def main():
     with open(ablation_path, "w") as f:
         json.dump(ablation_data, f, indent=2)
 
-    print(f"\n[*] Ablation complete.")
-    print(f"    Results: {ablation_path} (SHA256: {ablation_sha[:16]}...)")
-    print(f"    Manifest: {manifest_path} (SHA256: {manifest_sha[:16]}...)")
+    print(f"\n[*] Ablation complete.", flush=True)
+    print(f"    Results: {ablation_path} (SHA256: {ablation_sha[:16]}...)", flush=True)
+    print(f"    Manifest: {manifest_path} (SHA256: {manifest_sha[:16]}...)", flush=True)
 
 
 if __name__ == "__main__":
