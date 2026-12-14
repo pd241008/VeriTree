@@ -1,0 +1,35 @@
+{
+  "phase": 5,
+  "stage": "ablation_15seed_master",
+  "consolidated_from": [
+    "ablation_20261214_093825",
+    "ablation_20261214_110945",
+    "ablation_20261214_144318"
+  ],
+  "num_datasets": 14,
+  "datasets": [
+    "adult",
+    "bank_marketing",
+    "california_housing",
+    "cicids2017",
+    "covertype",
+    "creditcard",
+    "diabetes",
+    "epsilon",
+    "higgs",
+    "nsl_kdd",
+    "rta",
+    "susy",
+    "unsw_nb15",
+    "yearpredictionmsd"
+  ],
+  "skipped_datasets": [
+    "unsw_nb15",
+    "cicids2017",
+    "nsl_kdd"
+  ],
+  "results_dir": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/ablation_master",
+  "seeds_dir": "/root/workspace/workspace/03-Code/Projects/Legacy/VeriTree/results/phase5/ablation_master/seeds",
+  "ablation_sha256": "dd33b19cd9e2b99a072d6cd503f33b18a49bf5e8f752089b825f690c835a1d54",
+  "summary_sha256": "a9994ba3a4f0e8f6648a26316cc1080a5c3535851310e4f266c82128cde666ed"
+}

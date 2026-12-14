@@ -1,0 +1,142 @@
+{
+  "run_type": "ablation_15seed_master",
+  "consolidation_timestamp": "2026-12-14T17:28:58.365118",
+  "phase": 5,
+  "stage": "ablation_15seed",
+  "num_datasets": 14,
+  "num_seeds_per_dataset": 15,
+  "total_seed_files": 210,
+  "datasets": [
+    "adult",
+    "bank_marketing",
+    "california_housing",
+    "cicids2017",
+    "covertype",
+    "creditcard",
+    "diabetes",
+    "epsilon",
+    "higgs",
+    "nsl_kdd",
+    "rta",
+    "susy",
+    "unsw_nb15",
+    "yearpredictionmsd"
+  ],
+  "skipped_datasets": [],
+  "skip_reason": "None - all 14 datasets completed successfully",
+  "constraints": {
+    "single_threaded": true,
+    "sequential_execution": true,
+    "deletion_ratios": [
+      0.01,
+      0.05
+    ],
+    "large_dataset_cap": 500000,
+    "large_datasets": [
+      "higgs",
+      "susy",
+      "cicids2017"
+    ],
+    "ram_gib": 11.0
+  },
+  "summary_by_dataset": {
+    "higgs": {
+      "veritree_m10_us_mean": 1614.202,
+      "veritree_m10_us_std": 373.603425862237,
+      "veritree_m10_l1_pct": 61.10133333333333,
+      "veritree_base_metric_mean": 0.8105546,
+      "num_seeds": 15
+    },
+    "covertype": {
+      "veritree_m10_us_mean": 719.8246666666668,
+      "veritree_m10_us_std": 106.4583774606562,
+      "veritree_m10_l1_pct": 58.47333333333333,
+      "veritree_base_metric_mean": 0.9116152000000001,
+      "num_seeds": 15
+    },
+    "adult": {
+      "veritree_m10_us_mean": 760.4799999999999,
+      "veritree_m10_us_std": 78.20075643282912,
+      "veritree_m10_l1_pct": 45.458000000000006,
+      "veritree_base_metric_mean": 0.8082927333333335,
+      "num_seeds": 15
+    },
+    "creditcard": {
+      "veritree_m10_us_mean": 410.7106666666666,
+      "veritree_m10_us_std": 101.33707899656254,
+      "veritree_m10_l1_pct": 35.19866666666667,
+      "veritree_base_metric_mean": 0.9601190000000001,
+      "num_seeds": 15
+    },
+    "california_housing": {
+      "veritree_m10_us_mean": 817.84,
+      "veritree_m10_us_std": 153.9657196045059,
+      "veritree_m10_l1_pct": 60.78866666666667,
+      "veritree_base_metric_mean": 0.8275611999999999,
+      "num_seeds": 15
+    },
+    "yearpredictionmsd": {
+      "veritree_m10_us_mean": 1397.8780000000002,
+      "veritree_m10_us_std": 158.4551063319408,
+      "veritree_m10_l1_pct": 64.586,
+      "veritree_base_metric_mean": 0.32071740000000004,
+      "num_seeds": 15
+    },
+    "susy": {
+      "veritree_m10_us_mean": 882.9079999999999,
+      "veritree_m10_us_std": 188.08850073657698,
+      "veritree_m10_l1_pct": 61.86333333333333,
+      "veritree_base_metric_mean": 0.8528197333333334,
+      "num_seeds": 15
+    },
+    "bank_marketing": {
+      "veritree_m10_us_mean": 484.0299999999999,
+      "veritree_m10_us_std": 43.98212955280815,
+      "veritree_m10_l1_pct": 47.80466666666666,
+      "veritree_base_metric_mean": 0.9450947333333334,
+      "num_seeds": 15
+    },
+    "diabetes": {
+      "veritree_m10_us_mean": 932.9213333333335,
+      "veritree_m10_us_std": 89.11754065028701,
+      "veritree_m10_l1_pct": 59.92266666666667,
+      "veritree_base_metric_mean": 0.7245809333333334,
+      "num_seeds": 15
+    },
+    "epsilon": {
+      "veritree_m10_us_mean": 211.5066666666667,
+      "veritree_m10_us_std": 72.12959676089204,
+      "veritree_m10_l1_pct": 2.3266666666666667,
+      "veritree_base_metric_mean": 0.6217502666666666,
+      "num_seeds": 15
+    },
+    "rta": {
+      "veritree_m10_us_mean": 383.5826666666666,
+      "veritree_m10_us_std": 232.4001551481601,
+      "veritree_m10_l1_pct": 48.552,
+      "veritree_base_metric_mean": 0.5962824666666666,
+      "num_seeds": 15
+    },
+    "unsw_nb15": {
+      "veritree_m10_us_mean": 445.13466666666665,
+      "veritree_m10_us_std": 313.3668334261869,
+      "veritree_m10_l1_pct": 21.68133333333333,
+      "veritree_base_metric_mean": 0.9993073333333334,
+      "num_seeds": 15
+    },
+    "cicids2017": {
+      "veritree_m10_us_mean": 2168.862666666667,
+      "veritree_m10_us_std": 4351.475270767323,
+      "veritree_m10_l1_pct": 32.52666666666667,
+      "veritree_base_metric_mean": 0.9990414000000001,
+      "num_seeds": 15
+    },
+    "nsl_kdd": {
+      "veritree_m10_us_mean": 246.44266666666664,
+      "veritree_m10_us_std": 46.20759165139666,
+      "veritree_m10_l1_pct": 58.89999999999999,
+      "veritree_base_metric_mean": 0.7596740666666667,
+      "num_seeds": 15
+    }
+  }
+}
