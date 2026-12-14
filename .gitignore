@@ -48,3 +48,6 @@ engine/examples/
 # Transient ablation run directories (timestamped; consolidated into ablation_master/)
 results/phase5/ablation/
 results/phase5/ablation_*/
+
+# Consolidated ablation results (large; keep locally, do not commit to git)
+results/phase5/ablation_master/
