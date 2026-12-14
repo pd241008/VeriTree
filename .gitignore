@@ -38,3 +38,13 @@ data/preprocessed/      # pre-binned matrices & shape files - regenerate via pre
 *.bin                   # pre-binned matrices - regenerate via prebin script
 !results/phase5/checkpoints/*.bin  # Phase 5 model checkpoints - committed per BlackIce convention
 artifact/
+
+# CatBoost training artifacts
+catboost_info/
+
+# Compiled Rust example binaries
+engine/examples/
+
+# Transient ablation run directories (timestamped; consolidated into ablation_master/)
+results/phase5/ablation/
+results/phase5/ablation_*/
