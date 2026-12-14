@@ -36,7 +36,7 @@ def evaluate_backdoor_triage(num_micro_clusters: int = 10000, seed: int = 42) ->
     }
 
 def evaluate_unlearning_dos(num_adversarial_batches: int = 1000, seed: int = 42) -> Dict[str, Any]:
-    """
+    r"""
     Evaluates immunity against Marchant et al. greedy boundary-targeting attacker
     which minimizes \tilde{\Phi}(s_1) - \tilde{\Phi}(s_2) at depths d in {0, 1, 2}.
     """
