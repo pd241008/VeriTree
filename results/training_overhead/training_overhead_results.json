@@ -1,0 +1,60 @@
+{
+  "config": {
+    "num_trees": 100,
+    "max_depth": 6,
+    "lambda_reg": 1.0,
+    "gamma": 0.0,
+    "eta": 0.1,
+    "ring_buffer_k": 4
+  },
+  "benchmarks": [
+    {
+      "dataset": "california_housing",
+      "num_samples": 20640,
+      "num_features": 8,
+      "vanilla_train_ms": 390.92,
+      "veritree_train_ms": 689.11,
+      "train_time_overhead_pct": 76.28,
+      "vanilla_model_kb": 123.44,
+      "veritree_ring_buffers_kb": 862.50,
+      "routing_table_kb": 2015.62,
+      "total_veritree_mem_kb": 2878.12
+    },
+    {
+      "dataset": "adult",
+      "num_samples": 32561,
+      "num_features": 14,
+      "vanilla_train_ms": 729.54,
+      "veritree_train_ms": 1149.56,
+      "train_time_overhead_pct": 57.57,
+      "vanilla_model_kb": 123.44,
+      "veritree_ring_buffers_kb": 862.50,
+      "routing_table_kb": 3179.79,
+      "total_veritree_mem_kb": 4042.29
+    },
+    {
+      "dataset": "bank_marketing",
+      "num_samples": 41188,
+      "num_features": 20,
+      "vanilla_train_ms": 1102.00,
+      "veritree_train_ms": 2074.54,
+      "train_time_overhead_pct": 88.25,
+      "vanilla_model_kb": 123.44,
+      "veritree_ring_buffers_kb": 862.50,
+      "routing_table_kb": 4022.27,
+      "total_veritree_mem_kb": 4884.77
+    },
+    {
+      "dataset": "unsw_nb15",
+      "num_samples": 82333,
+      "num_features": 44,
+      "vanilla_train_ms": 5556.49,
+      "veritree_train_ms": 7181.26,
+      "train_time_overhead_pct": 29.24,
+      "vanilla_model_kb": 123.44,
+      "veritree_ring_buffers_kb": 862.50,
+      "routing_table_kb": 8040.33,
+      "total_veritree_mem_kb": 8902.83
+    }
+  ]
+}

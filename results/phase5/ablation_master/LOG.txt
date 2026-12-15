@@ -1,0 +1,126 @@
+======================================================================
+VeriTree Phase 5: 15-Seed Ablation Study - RUN LOG
+======================================================================
+
+Run type: ablation_15seed_master
+Consolidation timestamp: 2026-12-14T17:28:58.365118
+Phase: 5
+Stage: ablation_15seed
+
+----------------------------------------------------------------------
+CONSTRAINTS
+----------------------------------------------------------------------
+  Single-threaded execution: True
+  Sequential datasets: True
+  Deletion ratios: [0.01, 0.05]
+  Large dataset cap: 500,000 samples
+  Large datasets: ['higgs', 'susy', 'cicids2017']
+  RAM: 11.0 GiB
+
+----------------------------------------------------------------------
+DATASETS COMPLETED (all 14)
+----------------------------------------------------------------------
+
+  adult:
+    Seeds: 15
+    VeriTree m=10: 760.5 us +/- 78.2 us
+    L1 certificate rate: 45.5%
+    Base metric (AUROC/R^2): 0.8083
+
+  bank_marketing:
+    Seeds: 15
+    VeriTree m=10: 484.0 us +/- 44.0 us
+    L1 certificate rate: 47.8%
+    Base metric (AUROC/R^2): 0.9451
+
+  california_housing:
+    Seeds: 15
+    VeriTree m=10: 817.8 us +/- 154.0 us
+    L1 certificate rate: 60.8%
+    Base metric (AUROC/R^2): 0.8276
+
+  cicids2017:
+    Seeds: 15
+    VeriTree m=10: 2168.9 us +/- 4351.5 us
+    L1 certificate rate: 32.5%
+    Base metric (AUROC/R^2): 0.9990
+
+  covertype:
+    Seeds: 15
+    VeriTree m=10: 719.8 us +/- 106.5 us
+    L1 certificate rate: 58.5%
+    Base metric (AUROC/R^2): 0.9116
+
+  creditcard:
+    Seeds: 15
+    VeriTree m=10: 410.7 us +/- 101.3 us
+    L1 certificate rate: 35.2%
+    Base metric (AUROC/R^2): 0.9601
+
+  diabetes:
+    Seeds: 15
+    VeriTree m=10: 932.9 us +/- 89.1 us
+    L1 certificate rate: 59.9%
+    Base metric (AUROC/R^2): 0.7246
+
+  epsilon:
+    Seeds: 15
+    VeriTree m=10: 211.5 us +/- 72.1 us
+    L1 certificate rate: 2.3%
+    Base metric (AUROC/R^2): 0.6218
+
+  higgs:
+    Seeds: 15
+    VeriTree m=10: 1614.2 us +/- 373.6 us
+    L1 certificate rate: 61.1%
+    Base metric (AUROC/R^2): 0.8106
+
+  nsl_kdd:
+    Seeds: 15
+    VeriTree m=10: 246.4 us +/- 46.2 us
+    L1 certificate rate: 58.9%
+    Base metric (AUROC/R^2): 0.7597
+
+  rta:
+    Seeds: 15
+    VeriTree m=10: 383.6 us +/- 232.4 us
+    L1 certificate rate: 48.6%
+    Base metric (AUROC/R^2): 0.5963
+
+  susy:
+    Seeds: 15
+    VeriTree m=10: 882.9 us +/- 188.1 us
+    L1 certificate rate: 61.9%
+    Base metric (AUROC/R^2): 0.8528
+
+  unsw_nb15:
+    Seeds: 15
+    VeriTree m=10: 445.1 us +/- 313.4 us
+    L1 certificate rate: 21.7%
+    Base metric (AUROC/R^2): 0.9993
+
+  yearpredictionmsd:
+    Seeds: 15
+    VeriTree m=10: 1397.9 us +/- 158.5 us
+    L1 certificate rate: 64.6%
+    Base metric (AUROC/R^2): 0.3207
+
+----------------------------------------------------------------------
+DATASETS SKIPPED
+----------------------------------------------------------------------
+  None - all 14 datasets completed successfully
+
+----------------------------------------------------------------------
+FILE STRUCTURE
+----------------------------------------------------------------------
+  ablation_15seed.json     - consolidated per-seed results (all datasets)
+  ablation_15seed_summary.json - per-dataset summary statistics
+  ablation_manifest.json   - SHA256 provenance manifest
+  checkpoint_manifest.json - dataset data provenance (bin/shape hashes)
+  run_metadata.json        - this file: run metadata and log
+  LOG.txt                  - this human-readable log
+  seeds/<dataset>/seed_N.json - per-seed results (15 seeds per dataset)
+
+======================================================================
+END OF LOG
+======================================================================

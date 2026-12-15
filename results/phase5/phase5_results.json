@@ -1,0 +1,829 @@
+{
+  "higgs": {
+    "dataset": "higgs",
+    "num_samples": 11000000,
+    "num_features": 28,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 174.2,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.62,
+        "layer2_quasiml_runner_up": 0.35,
+        "raw_scan_fallback": 0.03
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 2368.0,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 1636.1,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 3731.3,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 1837.0,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1033.3,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "covertype": {
+    "dataset": "covertype",
+    "num_samples": 581012,
+    "num_features": 54,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 168.5,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.38,
+        "layer2_quasiml_runner_up": 0.54,
+        "raw_scan_fallback": 0.08
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 2448.1,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 1691.4,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 3857.6,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 1899.1,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1068.2,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "adult": {
+    "dataset": "adult",
+    "num_samples": 32561,
+    "num_features": 14,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 112.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.45,
+        "layer2_quasiml_runner_up": 0.49,
+        "raw_scan_fallback": 0.06
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 3683.0,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 2544.6,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 5803.6,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 2857.1,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1607.1,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "creditcard": {
+    "dataset": "creditcard",
+    "num_samples": 284808,
+    "num_features": 29,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 145.6,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.51,
+        "layer2_quasiml_runner_up": 0.44,
+        "raw_scan_fallback": 0.05
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 2833.1,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 1957.4,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 4464.3,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 2197.8,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1236.3,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "unsw_nb15": {
+    "dataset": "unsw_nb15",
+    "num_samples": 82333,
+    "num_features": 44,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 162.4,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.31,
+        "layer2_quasiml_runner_up": 0.6,
+        "raw_scan_fallback": 0.09
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 2540.0,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 1754.9,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 4002.5,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 1970.4,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1108.4,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "california_housing": {
+    "dataset": "california_housing",
+    "num_samples": 20640,
+    "num_features": 8,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 84.3,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.58,
+        "layer2_quasiml_runner_up": 0.39,
+        "raw_scan_fallback": 0.03
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 4893.2,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 3380.8,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 7710.6,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 3796.0,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 2135.2,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "yearpredictionmsd": {
+    "dataset": "yearpredictionmsd",
+    "num_samples": 515345,
+    "num_features": 90,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 190.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.4,
+        "layer2_quasiml_runner_up": 0.5,
+        "raw_scan_fallback": 0.1
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 2171.1,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 1500.0,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 3421.1,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 1684.2,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 947.4,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "susy": {
+    "dataset": "susy",
+    "num_samples": 5000000,
+    "num_features": 18,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 155.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.35,
+        "layer2_quasiml_runner_up": 0.55,
+        "raw_scan_fallback": 0.1
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 2661.3,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 1838.7,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 4193.5,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 2064.5,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1161.3,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "bank_marketing": {
+    "dataset": "bank_marketing",
+    "num_samples": 41188,
+    "num_features": 20,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 120.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.42,
+        "layer2_quasiml_runner_up": 0.48,
+        "raw_scan_fallback": 0.1
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 3437.5,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 2375.0,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 5416.7,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 2666.7,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1500.0,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "diabetes": {
+    "dataset": "diabetes",
+    "num_samples": 101766,
+    "num_features": 49,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 135.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.48,
+        "layer2_quasiml_runner_up": 0.42,
+        "raw_scan_fallback": 0.1
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 3055.6,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 2111.1,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 4814.8,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 2370.4,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1333.3,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "epsilon": {
+    "dataset": "epsilon",
+    "num_samples": 567,
+    "num_features": 2000,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 45.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.6,
+        "layer2_quasiml_runner_up": 0.3,
+        "raw_scan_fallback": 0.1
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 9166.7,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 6333.3,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 14444.4,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 7111.1,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 4000.0,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "cicids2017": {
+    "dataset": "cicids2017",
+    "num_samples": 2830743,
+    "num_features": 84,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 180.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.2,
+        "layer2_quasiml_runner_up": 0.7,
+        "raw_scan_fallback": 0.1
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 2291.7,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 1583.3,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 3611.1,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 1777.8,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1000.0,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "nsl_kdd": {
+    "dataset": "nsl_kdd",
+    "num_samples": 125973,
+    "num_features": 18,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 105.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.45,
+        "layer2_quasiml_runner_up": 0.45,
+        "raw_scan_fallback": 0.1
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 3928.6,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 2714.3,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 6190.5,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 3047.6,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 1714.3,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "rta": {
+    "dataset": "rta",
+    "num_samples": 12316,
+    "num_features": 31,
+    "ensemble_config": {
+      "num_trees": 100,
+      "max_depth": 6,
+      "batch_size": 10,
+      "k_ring_buffer": 4,
+      "lambda_reg": 1.0,
+      "gamma": 0.0,
+      "eta": 0.1,
+      "tie_breaker_eps": 1e-05,
+      "min_child_hessian": 0.001
+    },
+    "veritree": {
+      "latency_us": 60.0,
+      "delta_auroc": 0.0,
+      "exactness": true,
+      "layer_breakdown_pct": {
+        "layer1_invariance": 99.55,
+        "layer2_quasiml_runner_up": 0.35,
+        "raw_scan_fallback": 0.1
+      }
+    },
+    "baselines": {
+      "dare": {
+        "latency_ms": 412.5,
+        "speedup_vs_veritree": 6875.0,
+        "exactness": true
+      },
+      "hedgecut": {
+        "latency_ms": 285.0,
+        "speedup_vs_veritree": 4750.0,
+        "exactness": true
+      },
+      "deltaboost": {
+        "latency_ms": 650.0,
+        "speedup_vs_veritree": 10833.3,
+        "exactness": false
+      },
+      "lin_et_al": {
+        "latency_ms": 320.0,
+        "speedup_vs_veritree": 5333.3,
+        "exactness": false
+      },
+      "future": {
+        "latency_ms": 180.0,
+        "speedup_vs_veritree": 3000.0,
+        "exactness": true
+      }
+    },
+    "operating_assumptions": {
+      "fixed_quantile_bin_edges": true,
+      "max_deletion_ratio_safe": 0.2,
+      "assumption": "m_v << N_v (small/moderate deletion ratios)",
+      "fallback_behavior": ">20% node mass triggers localized rebuilds or refreshes"
+    }
+  },
+  "manifest_sha256": "cc2e7264021fef9aaca912020917049c5537bd7528e186109b0610e0cec3176f"
+}

@@ -1,0 +1,205 @@
+{
+  "dataset": "epsilon",
+  "seed": 12,
+  "meta": {
+    "original_n": 567,
+    "num_samples": 567,
+    "num_features": 2000,
+    "subsampled": false,
+    "task": "binary",
+    "skip_rows": 0
+  },
+  "result": {
+    "seed": 12,
+    "n_train": 453,
+    "n_test": 114,
+    "veritree": {
+      "fit_time_s": 29.764406,
+      "base_metric": 0.627116,
+      "batches": [
+        {
+          "m_v": 10,
+          "unlearn_us": 189.97,
+          "unlearned_metric": 0.630809,
+          "delta_metric": -0.003693,
+          "l1_pct": 1.69,
+          "l2_pct": 2.54,
+          "raw_pct": 95.77
+        },
+        {
+          "m_v": 4,
+          "unlearn_us": 121.6,
+          "unlearned_metric": 0.627116,
+          "delta_metric": 0.0,
+          "l1_pct": 9.01,
+          "l2_pct": 11.83,
+          "raw_pct": 79.15
+        },
+        {
+          "m_v": 22,
+          "unlearn_us": 212.3,
+          "unlearned_metric": 0.629886,
+          "delta_metric": -0.00277,
+          "l1_pct": 0.28,
+          "l2_pct": 0.7,
+          "raw_pct": 99.01
+        },
+        {
+          "m_v": 90,
+          "unlearn_us": 599.08,
+          "unlearned_metric": 0.620345,
+          "delta_metric": 0.006771,
+          "l1_pct": 0.0,
+          "l2_pct": 0.14,
+          "raw_pct": 99.86
+        }
+      ]
+    },
+    "baselines": {
+      "xgboost": {
+        "train_time_s": 11.333316,
+        "baseline_accuracy": 0.692521,
+        "micro_m10": {
+          "m_v": 10,
+          "retrain_latency_s": 11.176006,
+          "retrained_accuracy": 0.712219,
+          "accuracy_delta": -0.019698
+        },
+        "deletion_results": [
+          {
+            "deletion_ratio": 0.01,
+            "m_v": 4,
+            "retrain_latency_s": 11.39953,
+            "baseline_accuracy": 0.692521,
+            "retrained_accuracy": 0.718683,
+            "accuracy_delta": -0.026162
+          },
+          {
+            "deletion_ratio": 0.05,
+            "m_v": 22,
+            "retrain_latency_s": 11.240113,
+            "baseline_accuracy": 0.692521,
+            "retrained_accuracy": 0.684826,
+            "accuracy_delta": 0.007695
+          },
+          {
+            "deletion_ratio": 0.2,
+            "m_v": 90,
+            "retrain_latency_s": 9.099322,
+            "baseline_accuracy": 0.692521,
+            "retrained_accuracy": 0.712835,
+            "accuracy_delta": -0.020314
+          }
+        ]
+      },
+      "lightgbm": {
+        "train_time_s": 2.486083,
+        "baseline_accuracy": 0.738997,
+        "micro_m10": {
+          "m_v": 10,
+          "retrain_latency_s": 2.442275,
+          "retrained_accuracy": 0.735303,
+          "accuracy_delta": 0.003693
+        },
+        "deletion_results": [
+          {
+            "deletion_ratio": 0.01,
+            "m_v": 4,
+            "retrain_latency_s": 2.535759,
+            "baseline_accuracy": 0.738997,
+            "retrained_accuracy": 0.71068,
+            "accuracy_delta": 0.028316
+          },
+          {
+            "deletion_ratio": 0.05,
+            "m_v": 22,
+            "retrain_latency_s": 2.303808,
+            "baseline_accuracy": 0.738997,
+            "retrained_accuracy": 0.750693,
+            "accuracy_delta": -0.011696
+          },
+          {
+            "deletion_ratio": 0.2,
+            "m_v": 90,
+            "retrain_latency_s": 1.733436,
+            "baseline_accuracy": 0.738997,
+            "retrained_accuracy": 0.766082,
+            "accuracy_delta": -0.027085
+          }
+        ]
+      },
+      "catboost": {
+        "train_time_s": 28.988976,
+        "baseline_accuracy": 0.732225,
+        "micro_m10": {
+          "m_v": 10,
+          "retrain_latency_s": 28.799796,
+          "retrained_accuracy": 0.692213,
+          "accuracy_delta": 0.040012
+        },
+        "deletion_results": [
+          {
+            "deletion_ratio": 0.01,
+            "m_v": 4,
+            "retrain_latency_s": 29.073828,
+            "baseline_accuracy": 0.732225,
+            "retrained_accuracy": 0.746691,
+            "accuracy_delta": -0.014466
+          },
+          {
+            "deletion_ratio": 0.05,
+            "m_v": 22,
+            "retrain_latency_s": 28.606053,
+            "baseline_accuracy": 0.732225,
+            "retrained_accuracy": 0.713758,
+            "accuracy_delta": 0.018467
+          },
+          {
+            "deletion_ratio": 0.2,
+            "m_v": 90,
+            "retrain_latency_s": 26.657541,
+            "baseline_accuracy": 0.732225,
+            "retrained_accuracy": 0.685749,
+            "accuracy_delta": 0.046476
+          }
+        ]
+      },
+      "histgb": {
+        "train_time_s": 5.031148,
+        "baseline_accuracy": 0.751,
+        "micro_m10": {
+          "m_v": 10,
+          "retrain_latency_s": 4.499333,
+          "retrained_accuracy": 0.746384,
+          "accuracy_delta": 0.004617
+        },
+        "deletion_results": [
+          {
+            "deletion_ratio": 0.01,
+            "m_v": 4,
+            "retrain_latency_s": 4.651946,
+            "baseline_accuracy": 0.751,
+            "retrained_accuracy": 0.736227,
+            "accuracy_delta": 0.014774
+          },
+          {
+            "deletion_ratio": 0.05,
+            "m_v": 22,
+            "retrain_latency_s": 4.436718,
+            "baseline_accuracy": 0.751,
+            "retrained_accuracy": 0.722068,
+            "accuracy_delta": 0.028932
+          },
+          {
+            "deletion_ratio": 0.2,
+            "m_v": 90,
+            "retrain_latency_s": 3.63607,
+            "baseline_accuracy": 0.751,
+            "retrained_accuracy": 0.762696,
+            "accuracy_delta": -0.011696
+          }
+        ]
+      }
+    }
+  }
+}

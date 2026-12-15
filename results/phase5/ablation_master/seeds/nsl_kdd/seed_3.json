@@ -1,0 +1,164 @@
+{
+  "dataset": "nsl_kdd",
+  "seed": 3,
+  "meta": {
+    "original_n": 125973,
+    "num_samples": 125973,
+    "num_features": 18,
+    "subsampled": false,
+    "task": "binary",
+    "skip_rows": 0
+  },
+  "result": {
+    "seed": 3,
+    "n_train": 100778,
+    "n_test": 25195,
+    "veritree": {
+      "fit_time_s": 2.289173,
+      "base_metric": 0.781747,
+      "batches": [
+        {
+          "m_v": 10,
+          "unlearn_us": 240.09,
+          "unlearned_metric": 0.781747,
+          "delta_metric": 0.0,
+          "l1_pct": 62.31,
+          "l2_pct": 3.27,
+          "raw_pct": 34.42
+        },
+        {
+          "m_v": 1007,
+          "unlearn_us": 5654.78,
+          "unlearned_metric": 0.488107,
+          "delta_metric": 0.29364,
+          "l1_pct": 11.93,
+          "l2_pct": 10.51,
+          "raw_pct": 77.56
+        },
+        {
+          "m_v": 5038,
+          "unlearn_us": 31269.38,
+          "unlearned_metric": 0.671011,
+          "delta_metric": 0.110736,
+          "l1_pct": 7.95,
+          "l2_pct": 10.42,
+          "raw_pct": 81.63
+        }
+      ]
+    },
+    "baselines": {
+      "xgboost": {
+        "train_time_s": 0.488799,
+        "baseline_accuracy": 0.79497,
+        "micro_m10": {
+          "m_v": 10,
+          "retrain_latency_s": 0.477486,
+          "retrained_accuracy": 0.794962,
+          "accuracy_delta": 8e-06
+        },
+        "deletion_results": [
+          {
+            "deletion_ratio": 0.01,
+            "m_v": 1007,
+            "retrain_latency_s": 0.463945,
+            "baseline_accuracy": 0.79497,
+            "retrained_accuracy": 0.794972,
+            "accuracy_delta": -1e-06
+          },
+          {
+            "deletion_ratio": 0.05,
+            "m_v": 5038,
+            "retrain_latency_s": 0.45212,
+            "baseline_accuracy": 0.79497,
+            "retrained_accuracy": 0.794961,
+            "accuracy_delta": 9e-06
+          }
+        ]
+      },
+      "lightgbm": {
+        "train_time_s": 0.477156,
+        "baseline_accuracy": 0.7949,
+        "micro_m10": {
+          "m_v": 10,
+          "retrain_latency_s": 0.472151,
+          "retrained_accuracy": 0.794902,
+          "accuracy_delta": -2e-06
+        },
+        "deletion_results": [
+          {
+            "deletion_ratio": 0.01,
+            "m_v": 1007,
+            "retrain_latency_s": 0.442005,
+            "baseline_accuracy": 0.7949,
+            "retrained_accuracy": 0.794897,
+            "accuracy_delta": 2e-06
+          },
+          {
+            "deletion_ratio": 0.05,
+            "m_v": 5038,
+            "retrain_latency_s": 0.442942,
+            "baseline_accuracy": 0.7949,
+            "retrained_accuracy": 0.794895,
+            "accuracy_delta": 5e-06
+          }
+        ]
+      },
+      "catboost": {
+        "train_time_s": 0.817047,
+        "baseline_accuracy": 0.794344,
+        "micro_m10": {
+          "m_v": 10,
+          "retrain_latency_s": 0.820968,
+          "retrained_accuracy": 0.794373,
+          "accuracy_delta": -2.9e-05
+        },
+        "deletion_results": [
+          {
+            "deletion_ratio": 0.01,
+            "m_v": 1007,
+            "retrain_latency_s": 0.824206,
+            "baseline_accuracy": 0.794344,
+            "retrained_accuracy": 0.794352,
+            "accuracy_delta": -8e-06
+          },
+          {
+            "deletion_ratio": 0.05,
+            "m_v": 5038,
+            "retrain_latency_s": 0.800246,
+            "baseline_accuracy": 0.794344,
+            "retrained_accuracy": 0.794371,
+            "accuracy_delta": -2.8e-05
+          }
+        ]
+      },
+      "histgb": {
+        "train_time_s": 0.922425,
+        "baseline_accuracy": 0.794841,
+        "micro_m10": {
+          "m_v": 10,
+          "retrain_latency_s": 0.862413,
+          "retrained_accuracy": 0.794831,
+          "accuracy_delta": 1e-05
+        },
+        "deletion_results": [
+          {
+            "deletion_ratio": 0.01,
+            "m_v": 1007,
+            "retrain_latency_s": 0.951149,
+            "baseline_accuracy": 0.794841,
+            "retrained_accuracy": 0.794843,
+            "accuracy_delta": -2e-06
+          },
+          {
+            "deletion_ratio": 0.05,
+            "m_v": 5038,
+            "retrain_latency_s": 1.209199,
+            "baseline_accuracy": 0.794841,
+            "retrained_accuracy": 0.794824,
+            "accuracy_delta": 1.7e-05
+          }
+        ]
+      }
+    }
+  }
+}

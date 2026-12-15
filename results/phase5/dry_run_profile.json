@@ -1,0 +1,115 @@
+{
+  "phase": "dry_run_profile",
+  "seed": 0,
+  "threads": 1,
+  "ram_gib": 7.6,
+  "available_gib": 5.85,
+  "constraints": {
+    "single_threaded": true,
+    "sequential_datasets": true,
+    "sequential_frameworks": true,
+    "higgs_rss_cap_gib": 4.0
+  },
+  "datasets": {
+    "cicids2017": {
+      "meta": {
+        "original_n": 2830743,
+        "num_samples": 2830743,
+        "num_features": 84,
+        "subsampled": false,
+        "task": "binary",
+        "skip_rows": 0
+      },
+      "X_shape": [
+        2830743,
+        84
+      ],
+      "y_shape": [
+        2830743
+      ],
+      "task": "binary",
+      "base_rss_gib": 0.04,
+      "frameworks": {
+        "veritree": {
+          "fit_time_s": 396.510135,
+          "peak_rss_mb": 722.71,
+          "base_metric": 0.5,
+          "unlearn_us_m10": 291.7,
+          "l1_pct": 90.96,
+          "l2_pct": 0.89,
+          "raw_pct": 8.15
+        },
+        "lightgbm": {
+          "fit_time_s": 61.224098,
+          "peak_rss_mb": 1665.3,
+          "base_metric": 0.999993
+        },
+        "xgboost": {
+          "fit_time_s": 72.899245,
+          "peak_rss_mb": 1384.43,
+          "base_metric": 0.99999
+        },
+        "histgb": {
+          "fit_time_s": 188.643253,
+          "peak_rss_mb": 4992.82,
+          "base_metric": 0.999992
+        },
+        "catboost": {
+          "fit_time_s": 171.754437,
+          "peak_rss_mb": 2536.97,
+          "base_metric": 0.999983
+        }
+      }
+    },
+    "higgs": {
+      "meta": {
+        "original_n": 11000000,
+        "num_samples": 11000000,
+        "num_features": 28,
+        "subsampled": false,
+        "task": "binary",
+        "skip_rows": 0
+      },
+      "X_shape": [
+        11000000,
+        28
+      ],
+      "y_shape": [
+        11000000
+      ],
+      "task": "binary",
+      "base_rss_gib": 1.03,
+      "frameworks": {
+        "veritree": {
+          "fit_time_s": 711.512069,
+          "peak_rss_mb": 2106.74,
+          "base_metric": 0.5,
+          "unlearn_us_m10": 1310.16,
+          "l1_pct": 0.0,
+          "l2_pct": 0.0,
+          "raw_pct": 100.0
+        },
+        "lightgbm": {
+          "fit_time_s": 237.619253,
+          "peak_rss_mb": 3086.67,
+          "base_metric": 0.809443
+        },
+        "xgboost": {
+          "fit_time_s": 257.699143,
+          "peak_rss_mb": 2755.66,
+          "base_metric": 0.81292
+        },
+        "histgb": {
+          "fit_time_s": 427.035345,
+          "peak_rss_mb": 6007.21,
+          "base_metric": 0.809658
+        },
+        "catboost": {
+          "fit_time_s": 533.395666,
+          "peak_rss_mb": 3878.34,
+          "base_metric": 0.800313
+        }
+      }
+    }
+  }
+}

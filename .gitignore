@@ -16,6 +16,9 @@ lean4-certificates/.lake/
 *.ilean
 *.c
 
+# Lean 4 Lake packages (mathlib - too large to commit)
+lean4-certificates/lake-packages/
+
 # C++ build artifacts
 *.o
 *.a
@@ -30,6 +33,21 @@ __pycache__/
 .pytest_cache/
 
 # Binary data & caches
-
-*.bin
+data/datasets/          # large raw downloads - regenerate via Go downloader
+data/preprocessed/      # pre-binned matrices & shape files - regenerate via prebin script
+*.bin                   # pre-binned matrices - regenerate via prebin script
+results/phase5/checkpoints/*.bin
 artifact/
+
+# CatBoost training artifacts
+catboost_info/
+
+# Compiled Rust example binaries
+engine/examples/
+
+# Transient ablation run directories (timestamped; consolidated into ablation_master/)
+results/phase5/ablation/
+results/phase5/ablation_*/
+
+# Consolidated ablation results (large; keep locally, do not commit to git)
+results/phase5/ablation_master/

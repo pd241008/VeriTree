@@ -1,0 +1,137 @@
+{
+  "phase": "head_to_head",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "subsample_cap": 250000,
+  "deletion_ratios": [
+    0.01,
+    0.05
+  ],
+  "datasets": {
+    "creditcard": {
+      "meta": {
+        "original_n": 284807,
+        "num_samples": 250000,
+        "num_features": 29,
+        "subsampled": true,
+        "task": "binary",
+        "skip_rows": 1
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 397.294
+    },
+    "nsl_kdd": {
+      "meta": {
+        "original_n": 125973,
+        "num_samples": 125973,
+        "num_features": 18,
+        "subsampled": false,
+        "task": "binary",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 276.28599999999994
+    },
+    "diabetes": {
+      "meta": {
+        "original_n": 101766,
+        "num_samples": 101766,
+        "num_features": 49,
+        "subsampled": false,
+        "task": "binary",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 1065.35
+    },
+    "susy": {
+      "meta": {
+        "original_n": 5000000,
+        "num_samples": 250000,
+        "num_features": 18,
+        "subsampled": true,
+        "task": "binary",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 826.452
+    },
+    "california_housing": {
+      "meta": {
+        "original_n": 20640,
+        "num_samples": 20640,
+        "num_features": 8,
+        "subsampled": false,
+        "task": "regression",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 1015.542
+    },
+    "adult": {
+      "meta": {
+        "original_n": 32561,
+        "num_samples": 32561,
+        "num_features": 14,
+        "subsampled": false,
+        "task": "binary",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 837.9979999999999
+    },
+    "covertype": {
+      "meta": {
+        "original_n": 581012,
+        "num_samples": 250000,
+        "num_features": 54,
+        "subsampled": true,
+        "task": "multiclass",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 1024.944
+    },
+    "yearpredictionmsd": {
+      "meta": {
+        "original_n": 515345,
+        "num_samples": 250000,
+        "num_features": 90,
+        "subsampled": true,
+        "task": "regression",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 1762.114
+    },
+    "rta": {
+      "meta": {
+        "original_n": 12316,
+        "num_samples": 12316,
+        "num_features": 31,
+        "subsampled": false,
+        "task": "multiclass",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 204.49
+    },
+    "epsilon": {
+      "meta": {
+        "original_n": 567,
+        "num_samples": 567,
+        "num_features": 2000,
+        "subsampled": false,
+        "task": "binary",
+        "skip_rows": 0
+      },
+      "num_seeds": 5,
+      "veritree_m10_us_mean": 271.662
+    }
+  }
+}
