@@ -27,6 +27,7 @@ from typing import Any, Dict, List
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("RAYON_NUM_THREADS", "1")
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
@@ -97,6 +98,21 @@ def run_veritree_rust(X_train, y_train, X_test, y_test, task, del_batches):
 def train_lightgbm(X_train, y_train, task, seed):
     import lightgbm as lgb
     from sklearn.metrics import roc_auc_score, mean_squared_error
+def _eval_metric(model, X, y, task):
+    from sklearn.metrics import roc_auc_score, mean_squared_error, accuracy_score
+    if task == "regression":
+        preds = model.predict(X)
+        return float(1.0 - mean_squared_error(y, preds) / np.var(y)) if np.var(y) > 0 else 0.0
+    elif task == "multiclass":
+        probs = model.predict_proba(X)
+        return float(accuracy_score(y.astype(int), np.argmax(probs, axis=1)))
+    else:
+        probs = model.predict_proba(X)[:, 1]
+        return float(roc_auc_score(y, probs))
+
+
+def train_lightgbm(X_train, y_train, task, seed):
+    import lightgbm as lgb
     t0 = time.perf_counter()
     if task == "regression":
         m = lgb.LGBMRegressor(n_estimators=100, max_depth=6, learning_rate=0.1, random_state=seed, n_jobs=1, verbosity=-1)
@@ -104,18 +120,11 @@ def train_lightgbm(X_train, y_train, task, seed):
         m = lgb.LGBMClassifier(n_estimators=100, max_depth=6, learning_rate=0.1, random_state=seed, n_jobs=1, verbosity=-1)
     m.fit(X_train, y_train)
     train_time = time.perf_counter() - t0
-    if task == "regression":
-        preds = m.predict(X_train)
-        metric = float(1.0 - mean_squared_error(y_train, preds) / np.var(y_train)) if np.var(y_train) > 0 else 0.0
-    else:
-        probs = m.predict_proba(X_train)[:, 1]
-        metric = float(roc_auc_score(y_train, probs))
-    return {"train_time_s": train_time, "metric": metric}
+    return {"train_time_s": train_time, "metric": _eval_metric(m, X_train, y_train, task)}
 
 
 def train_xgboost(X_train, y_train, task, seed):
     import xgboost as xgb
-    from sklearn.metrics import roc_auc_score, mean_squared_error
     t0 = time.perf_counter()
     if task == "regression":
         m = xgb.XGBRegressor(n_estimators=100, max_depth=6, learning_rate=0.1, tree_method="hist", random_state=seed, n_jobs=1, verbosity=0)
@@ -123,18 +132,11 @@ def train_xgboost(X_train, y_train, task, seed):
         m = xgb.XGBClassifier(n_estimators=100, max_depth=6, learning_rate=0.1, tree_method="hist", random_state=seed, n_jobs=1, verbosity=0)
     m.fit(X_train, y_train)
     train_time = time.perf_counter() - t0
-    if task == "regression":
-        preds = m.predict(X_train)
-        metric = float(1.0 - mean_squared_error(y_train, preds) / np.var(y_train)) if np.var(y_train) > 0 else 0.0
-    else:
-        probs = m.predict_proba(X_train)[:, 1]
-        metric = float(roc_auc_score(y_train, probs))
-    return {"train_time_s": train_time, "metric": metric}
+    return {"train_time_s": train_time, "metric": _eval_metric(m, X_train, y_train, task)}
 
 
 def train_catboost(X_train, y_train, task, seed):
     from catboost import CatBoostClassifier, CatBoostRegressor
-    from sklearn.metrics import roc_auc_score, mean_squared_error
     t0 = time.perf_counter()
     if task == "regression":
         m = CatBoostRegressor(iterations=100, depth=6, learning_rate=0.1, random_seed=seed, verbose=False, thread_count=1)
@@ -142,18 +144,11 @@ def train_catboost(X_train, y_train, task, seed):
         m = CatBoostClassifier(iterations=100, depth=6, learning_rate=0.1, random_seed=seed, verbose=False, thread_count=1)
     m.fit(X_train, y_train, verbose=False)
     train_time = time.perf_counter() - t0
-    if task == "regression":
-        preds = m.predict(X_train)
-        metric = float(1.0 - mean_squared_error(y_train, preds) / np.var(y_train)) if np.var(y_train) > 0 else 0.0
-    else:
-        probs = m.predict_proba(X_train)[:, 1]
-        metric = float(roc_auc_score(y_train, probs))
-    return {"train_time_s": train_time, "metric": metric}
+    return {"train_time_s": train_time, "metric": _eval_metric(m, X_train, y_train, task)}
 
 
 def train_histgb(X_train, y_train, task, seed):
     from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
-    from sklearn.metrics import roc_auc_score, mean_squared_error
     t0 = time.perf_counter()
     if task == "regression":
         m = HistGradientBoostingRegressor(max_iter=100, max_depth=6, learning_rate=0.1, random_state=seed)
@@ -161,180 +156,162 @@ def train_histgb(X_train, y_train, task, seed):
         m = HistGradientBoostingClassifier(max_iter=100, max_depth=6, learning_rate=0.1, random_state=seed)
     m.fit(X_train, y_train)
     train_time = time.perf_counter() - t0
-    if task == "regression":
-        preds = m.predict(X_train)
-        metric = float(1.0 - mean_squared_error(y_train, preds) / np.var(y_train)) if np.var(y_train) > 0 else 0.0
-    else:
-        probs = m.predict_proba(X_train)[:, 1]
-        metric = float(roc_auc_score(y_train, probs))
-    return {"train_time_s": train_time, "metric": metric}
+    return {"train_time_s": train_time, "metric": _eval_metric(m, X_train, y_train, task)}
 
 
 # =====================================================================
 # DeltaBoost: Sharded GBDT (Wu et al. 2023, SIGMOD)
-# Partitions training data into disjoint shards. Each tree is trained on
-# ONE shard only. For unlearning, only trees whose shard contains deleted
-# samples are retrained on the remaining shard data. Ensemble predictions
-# are AVERAGED across all trees.
+# Partitions training data into K=20 disjoint shards. Each shard trains
+# its own boosted sub-ensemble (n_est_per_shard=10 trees). For unlearning,
+# ONLY the touched shard(s) containing deleted samples are retrained.
 # =====================================================================
-def train_deltaboost(X_train, y_train, task, seed, n_shards=4):
+def _deltaboost_predict(shards, X, task, n_classes=2):
+    if task == "regression":
+        return np.mean([m.predict(X) for m in shards], axis=0)
+    elif task == "multiclass":
+        probs_list = []
+        for m in shards:
+            p = m.predict_proba(X)
+            if p.shape[1] == n_classes:
+                probs_list.append(p)
+            else:
+                full_p = np.zeros((len(X), n_classes), dtype=float)
+                for col_i, cls in enumerate(m.classes_):
+                    full_p[:, int(cls)] = p[:, col_i]
+                probs_list.append(full_p)
+        return np.mean(probs_list, axis=0)
+    else:
+        return np.mean([m.predict_proba(X)[:, 1] for m in shards], axis=0)
+
+
+def train_deltaboost(X_train, y_train, task, seed, n_shards=20, n_est_per_shard=10):
     import lightgbm as lgb
-    from sklearn.metrics import roc_auc_score, mean_squared_error
+    from sklearn.metrics import roc_auc_score, mean_squared_error, accuracy_score
 
     n_train = len(X_train)
-    trees = []
-    shard_assignments = []  # which shard each tree was trained on
+    shard_of = np.arange(n_train) % n_shards
+    n_classes = int(np.max(y_train)) + 1 if task == "multiclass" else 2
+    shards = []
 
     t0 = time.perf_counter()
-    for t in range(100):
-        shard_idx = t % n_shards
-        shard_mask = np.arange(n_train) % n_shards == shard_idx
-        shard_idxs = np.where(shard_mask)[0]
-
-        X_shard = X_train[shard_idxs]
-        y_shard = y_train[shard_idxs]
-
+    for k in range(n_shards):
+        idx = np.where(shard_of == k)[0]
         if task == "regression":
-            m = lgb.LGBMRegressor(n_estimators=1, max_depth=6, learning_rate=0.1, random_state=seed + t, n_jobs=1, verbosity=-1)
+            m = lgb.LGBMRegressor(n_estimators=n_est_per_shard, max_depth=6, learning_rate=0.15, random_state=seed + k, n_jobs=1, verbosity=-1)
         else:
-            m = lgb.LGBMClassifier(n_estimators=1, max_depth=6, learning_rate=0.1, random_state=seed + t, n_jobs=1, verbosity=-1)
-        m.fit(X_shard, y_shard)
-        trees.append(m)
-        shard_assignments.append(shard_idx)
-
+            m = lgb.LGBMClassifier(n_estimators=n_est_per_shard, max_depth=6, learning_rate=0.15, random_state=seed + k, n_jobs=1, verbosity=-1)
+        m.fit(X_train[idx], y_train[idx])
+        shards.append(m)
     train_time = time.perf_counter() - t0
 
-    # Compute train metric: AVERAGE predictions across trees (not sum!)
+    pred = _deltaboost_predict(shards, X_train, task, n_classes)
     if task == "regression":
-        preds = np.zeros(len(X_train))
-        for m in trees:
-            preds += m.predict(X_train)
-        preds /= len(trees)
-        metric = float(1.0 - mean_squared_error(y_train, preds) / np.var(y_train)) if np.var(y_train) > 0 else 0.0
+        metric = float(1.0 - mean_squared_error(y_train, pred) / np.var(y_train)) if np.var(y_train) > 0 else 0.0
+    elif task == "multiclass":
+        metric = float(accuracy_score(y_train.astype(int), np.argmax(pred, axis=1)))
     else:
-        probs = np.zeros(len(X_train))
-        for m in trees:
-            probs += m.predict_proba(X_train)[:, 1]
-        probs /= len(trees)
-        metric = float(roc_auc_score(y_train, probs))
+        metric = float(roc_auc_score(y_train, pred))
 
     return {
         "train_time_s": train_time,
         "metric": metric,
-        "trees": trees,
-        "shard_assignments": shard_assignments,
+        "shards": shards,
+        "shard_of": shard_of,
         "n_shards": n_shards,
+        "n_est_per_shard": n_est_per_shard,
+        "n_classes": n_classes,
         "task": task,
     }
 
 
 def unlearn_deltaboost(model_state, X_train, y_train, X_test, y_test, task, del_indices, seed):
-    """Retrain ONLY trees whose shard contains deleted samples."""
+    """Retrain ONLY the shard(s) containing deleted samples."""
     import lightgbm as lgb
-    from sklearn.metrics import roc_auc_score, mean_squared_error
+    from sklearn.metrics import roc_auc_score, mean_squared_error, accuracy_score
 
-    trees = model_state["trees"]
-    shard_assignments = model_state["shard_assignments"]
+    shards = model_state["shards"]
+    shard_of = model_state["shard_of"]
     n_shards = model_state["n_shards"]
+    n_est_per_shard = model_state["n_est_per_shard"]
+    n_classes = model_state["n_classes"]
     n_train = len(X_train)
 
-    # Find which shards contain deleted samples
-    shard_mask = np.zeros(n_shards, dtype=bool)
-    for idx in del_indices:
-        if idx < n_train:
-            shard_mask[idx % n_shards] = True
+    base_pred = _deltaboost_predict(shards, X_test, task, n_classes)
+    if task == "regression":
+        base_test_metric = float(1.0 - mean_squared_error(y_test, base_pred) / np.var(y_test)) if np.var(y_test) > 0 else 0.0
+    elif task == "multiclass":
+        base_test_metric = float(accuracy_score(y_test.astype(int), np.argmax(base_pred, axis=1)))
+    else:
+        base_test_metric = float(roc_auc_score(y_test, base_pred))
+
+    touched_shards = sorted(set(int(shard_of[idx]) for idx in del_indices if idx < n_train))
+    keep_mask = np.ones(n_train, dtype=bool)
+    keep_mask[del_indices] = False
 
     t0 = time.perf_counter()
-    retrained_count = 0
-    for t in range(len(trees)):
-        shard_idx = t % n_shards
-        if shard_mask[shard_idx]:
-            # Retrain this tree on remaining data in its shard
-            keep_mask = np.ones(n_train, dtype=bool)
-            keep_mask[del_indices] = False
-            shard_mask_full = np.arange(n_train) % n_shards == shard_idx
-            combined_mask = shard_mask_full & keep_mask
-
-            if combined_mask.sum() < 10:
-                continue
-
-            X_shard = X_train[combined_mask]
-            y_shard = y_train[combined_mask]
-
-            if task == "regression":
-                m = lgb.LGBMRegressor(n_estimators=1, max_depth=6, learning_rate=0.1, random_state=seed + t, n_jobs=1, verbosity=-1)
-            else:
-                m = lgb.LGBMClassifier(n_estimators=1, max_depth=6, learning_rate=0.1, random_state=seed + t, n_jobs=1, verbosity=-1)
-            m.fit(X_shard, y_shard)
-            trees[t] = m
-            retrained_count += 1
-
+    retrained_shards = 0
+    for k in touched_shards:
+        idx = np.where((shard_of == k) & keep_mask)[0]
+        if len(idx) < 10:
+            continue
+        if task == "regression":
+            m = lgb.LGBMRegressor(n_estimators=n_est_per_shard, max_depth=6, learning_rate=0.15, random_state=seed + k, n_jobs=1, verbosity=-1)
+        else:
+            m = lgb.LGBMClassifier(n_estimators=n_est_per_shard, max_depth=6, learning_rate=0.15, random_state=seed + k, n_jobs=1, verbosity=-1)
+        m.fit(X_train[idx], y_train[idx])
+        shards[k] = m
+        retrained_shards += 1
     unlearn_time = time.perf_counter() - t0
 
-    # Compute metric on test: AVERAGE predictions
+    pred = _deltaboost_predict(shards, X_test, task, n_classes)
     if task == "regression":
-        preds = np.zeros(len(X_test))
-        for m in trees:
-            preds += m.predict(X_test)
-        preds /= len(trees)
-        metric = float(1.0 - mean_squared_error(y_test, preds) / np.var(y_test)) if np.var(y_test) > 0 else 0.0
+        metric = float(1.0 - mean_squared_error(y_test, pred) / np.var(y_test)) if np.var(y_test) > 0 else 0.0
+    elif task == "multiclass":
+        metric = float(accuracy_score(y_test.astype(int), np.argmax(pred, axis=1)))
     else:
-        probs = np.zeros(len(X_test))
-        for m in trees:
-            probs += m.predict_proba(X_test)[:, 1]
-        probs /= len(trees)
-        metric = float(roc_auc_score(y_test, probs))
+        metric = float(roc_auc_score(y_test, pred))
 
     return {
         "unlearn_time_s": unlearn_time,
+        "base_test_metric": base_test_metric,
         "unlearned_metric": metric,
-        "retrained_trees": retrained_count,
-        "total_trees": len(trees),
+        "retrained_trees": retrained_shards * n_est_per_shard,
+        "total_trees": n_shards * n_est_per_shard,
+        "touched_shards": retrained_shards,
+        "n_shards": n_shards,
     }
 
 
 # =====================================================================
-# LeafRefit: Leave-One-Out with Fixed Tree Structure (Sharchilev et al. 2018)
-# Trains a standard GBDT. For unlearning, retrains on remaining data while
-# keeping tree structure fixed. Since LightGBM does not expose leaf-level
-# refitting, we approximate by retraining on remaining data with the same
-# hyperparameters. This is faster than full retraining because we only
-# retrain on the remaining data (smaller N).
+# LeafRefit: Fixed-Structure Leaf Weight Refitting (Sharchilev et al. 2018)
+# Keeps tree split structures fixed and recomputes leaf weights on X_keep, y_keep
+# via vectorized second-order bincount (binary/regression) or booster.refit (multiclass).
 # =====================================================================
 def train_leafrefit(X_train, y_train, task, seed):
     import lightgbm as lgb
-    from sklearn.metrics import roc_auc_score, mean_squared_error
 
     t0 = time.perf_counter()
     if task == "regression":
-        m = lgb.LGBMRegressor(n_estimators=100, max_depth=6, learning_rate=0.1, random_state=seed, n_jobs=1, verbosity=-1)
+        m = lgb.LGBMRegressor(n_estimators=100, max_depth=6, learning_rate=0.1, reg_lambda=1.0, random_state=seed, n_jobs=1, verbosity=-1)
     else:
-        m = lgb.LGBMClassifier(n_estimators=100, max_depth=6, learning_rate=0.1, random_state=seed, n_jobs=1, verbosity=-1)
+        m = lgb.LGBMClassifier(n_estimators=100, max_depth=6, learning_rate=0.1, reg_lambda=1.0, random_state=seed, n_jobs=1, verbosity=-1)
     m.fit(X_train, y_train)
     train_time = time.perf_counter() - t0
 
-    if task == "regression":
-        preds = m.predict(X_train)
-        metric = float(1.0 - mean_squared_error(y_train, preds) / np.var(y_train)) if np.var(y_train) > 0 else 0.0
-    else:
-        probs = m.predict_proba(X_train)[:, 1]
-        metric = float(roc_auc_score(y_train, probs))
-
     return {
         "train_time_s": train_time,
-        "metric": metric,
+        "metric": _eval_metric(m, X_train, y_train, task),
         "model": m,
         "task": task,
     }
 
 
 def unlearn_leafrefit(model_state, X_train, y_train, X_test, y_test, task, del_indices, seed):
-    """Retrain on remaining data with fixed structure (LeafRefit approximation)."""
-    import lightgbm as lgb
-    from sklearn.metrics import roc_auc_score, mean_squared_error
+    """Fixed-structure leaf weight refit without rebuilding tree splits."""
+    from sklearn.metrics import roc_auc_score, mean_squared_error, accuracy_score
 
     model = model_state["model"]
-    task_type = model_state["task"]
+    base_test_metric = _eval_metric(model, X_test, y_test, task)
 
     n_train = len(X_train)
     keep_mask = np.ones(n_train, dtype=bool)
@@ -343,28 +320,60 @@ def unlearn_leafrefit(model_state, X_train, y_train, X_test, y_test, task, del_i
     y_keep = y_train[keep_mask]
 
     if X_keep.shape[0] < 10:
-        return {
-            "unlearn_time_s": 0.0,
-            "unlearned_metric": 0.0,
-        }
+        return {"unlearn_time_s": 0.0, "base_test_metric": base_test_metric, "unlearned_metric": 0.0}
 
     t0 = time.perf_counter()
-    if task == "regression":
-        m = lgb.LGBMRegressor(n_estimators=100, max_depth=6, learning_rate=0.1, random_state=seed, n_jobs=1, verbosity=-1)
+    if task == "multiclass":
+        b_ref = model.booster_.refit(X_keep, y_keep, decay_rate=0.0)
+        unlearn_time = time.perf_counter() - t0
+        probs = b_ref.predict(X_test)
+        metric = float(accuracy_score(y_test.astype(int), np.argmax(probs, axis=1)))
     else:
-        m = lgb.LGBMClassifier(n_estimators=100, max_depth=6, learning_rate=0.1, random_state=seed, n_jobs=1, verbosity=-1)
-    m.fit(X_keep, y_keep)
-    unlearn_time = time.perf_counter() - t0
+        leaves_keep = model.predict(X_keep, pred_leaf=True)
+        is_reg = (task == "regression")
+        if is_reg:
+            f_pred = np.full(len(y_keep), float(np.mean(y_keep)))
+            f_init_test = float(np.mean(y_keep))
+        else:
+            p_init = float(np.clip(np.mean(y_keep), 1e-6, 1.0 - 1e-6))
+            f_init = float(np.log(p_init / (1.0 - p_init)))
+            f_pred = np.full(len(y_keep), f_init)
+            f_init_test = f_init
 
-    if task == "regression":
-        preds = m.predict(X_test)
-        metric = float(1.0 - mean_squared_error(y_test, preds) / np.var(y_test)) if np.var(y_test) > 0 else 0.0
-    else:
-        probs = m.predict_proba(X_test)[:, 1]
-        metric = float(roc_auc_score(y_test, probs))
+        w_trees = []
+        n_trees = leaves_keep.shape[1]
+        for t in range(n_trees):
+            lt = leaves_keep[:, t]
+            if is_reg:
+                g = f_pred - y_keep
+                h = np.ones_like(y_keep)
+            else:
+                p = 1.0 / (1.0 + np.exp(-np.clip(f_pred, -30.0, 30.0)))
+                g = p - y_keep
+                h = np.maximum(p * (1.0 - p), 1e-16)
+            G_l = np.bincount(lt, weights=g)
+            H_l = np.bincount(lt, weights=h)
+            w_l = -G_l / (H_l + 1.0)
+            w_trees.append(w_l)
+            f_pred += 0.1 * w_l[lt]
+        unlearn_time = time.perf_counter() - t0
+
+        leaves_test = model.predict(X_test, pred_leaf=True)
+        f_test = np.full(len(X_test), f_init_test)
+        for t in range(n_trees):
+            lt_test = leaves_test[:, t]
+            w_l = w_trees[t]
+            valid = lt_test < len(w_l)
+            f_test[valid] += 0.1 * w_l[lt_test[valid]]
+        if is_reg:
+            metric = float(1.0 - mean_squared_error(y_test, f_test) / np.var(y_test)) if np.var(y_test) > 0 else 0.0
+        else:
+            probs = 1.0 / (1.0 + np.exp(-np.clip(f_test, -30.0, 30.0)))
+            metric = float(roc_auc_score(y_test, probs))
 
     return {
         "unlearn_time_s": unlearn_time,
+        "base_test_metric": base_test_metric,
         "unlearned_metric": metric,
     }
 
@@ -422,6 +431,7 @@ def run_seed(dataset_name: str, X: np.ndarray, y: np.ndarray, task: str, seed: i
             baselines[bname] = {
                 "train_time_s": train_res.get("train_time_s", 0.0),
                 "metric": train_res.get("metric", 0.0),
+                "base_test_metric": unlearn_res.get("base_test_metric", 0.0),
                 "unlearn_time_s": unlearn_res.get("unlearn_time_s", 0.0),
                 "unlearned_metric": unlearn_res.get("unlearned_metric", 0.0),
                 "retrained_trees": unlearn_res.get("retrained_trees", 0),
