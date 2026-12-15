@@ -36,7 +36,7 @@ __pycache__/
 data/datasets/          # large raw downloads - regenerate via Go downloader
 data/preprocessed/      # pre-binned matrices & shape files - regenerate via prebin script
 *.bin                   # pre-binned matrices - regenerate via prebin script
-!results/phase5/checkpoints/*.bin  # Phase 5 model checkpoints - committed per BlackIce convention
+results/phase5/checkpoints/*.bin
 artifact/
 
 # CatBoost training artifacts
