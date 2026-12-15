@@ -160,4 +160,144 @@ impl ResidualPropagator {
 
         (max_taylor_error, needs_flush)
     }
+
+    /// Propagates weight shift from tree t to tree t+1 in O(L^2) using precomputed sparse co-routing tensors.
+    pub fn propagate_from_tensor(
+        &self,
+        tensor: &SparseCoRoutingTensor,
+        tree_t: usize,
+        delta_w: &[f32],
+        tree_next_model: &mut DecisionTree,
+    ) -> (f32, bool) {
+        let num_nodes = tree_next_model.nodes.len();
+        let mut g_updates = vec![0.0f32; num_nodes];
+        let mut e_remainders = vec![0.0f32; num_nodes];
+        let taylor_factor = (self.m_3 * self.eta * self.eta) * 0.5f32;
+
+        if let Some(entries) = tensor.transitions.get(tree_t) {
+            for entry in entries {
+                let l = entry.leaf_t as usize;
+                let u = entry.node_u as usize;
+                if l < delta_w.len() && u < num_nodes {
+                    let dw = delta_w[l];
+                    if dw.abs() > self.epsilon_prop {
+                        g_updates[u] += self.eta * entry.h_cross * dw;
+                        e_remainders[u] += taylor_factor * (entry.n_cross as f32) * (dw * dw);
+                    }
+                }
+            }
+        }
+
+        let mut max_taylor_error = 0.0f32;
+        let mut needs_flush = false;
+
+        for u in 0..num_nodes {
+            let node = &mut tree_next_model.nodes[u];
+            if node.node_sample_count == 0 {
+                continue;
+            }
+            node.g_left[0] += g_updates[u];
+            let err = e_remainders[u];
+            if err > max_taylor_error {
+                max_taylor_error = err;
+            }
+            let delta_12 = (node.g_left[0] - node.g_left[1]).abs();
+            if 2.0 * err > delta_12 && delta_12 > 1e-4 {
+                needs_flush = true;
+            }
+        }
+
+        (max_taylor_error, needs_flush)
+    }
+}
+
+/// Sparse non-zero entry in the Leaf Co-Routing Hessian & Count Tensor (H_{l,u}, N_{l,u})
+#[derive(Debug, Clone, Copy)]
+pub struct CoRoutingEntry {
+    pub leaf_t: u16,
+    pub node_u: u16,
+    pub h_cross: f32,
+    pub n_cross: u32,
+}
+
+/// Precomputed sparse Leaf Co-Routing Tensor materialized at training time: O(T * L^2) worst-case memory.
+#[derive(Debug, Clone)]
+pub struct SparseCoRoutingTensor {
+    pub transitions: Vec<Vec<CoRoutingEntry>>,
+}
+
+impl SparseCoRoutingTensor {
+    /// Materializes sparse (H_{l,u}, N_{l,u}) entries for all consecutive tree pairs t -> t+1.
+    pub fn materialize(
+        routing_index: &InvertedLeafRoutingIndex,
+        hessians: &[f32],
+        num_leaves: usize,
+        num_nodes_next: usize,
+    ) -> Self {
+        let num_trees = routing_index.num_trees;
+        if num_trees < 2 {
+            return Self { transitions: Vec::new() };
+        }
+        let mut transitions = Vec::with_capacity(num_trees - 1);
+        for t in 0..(num_trees - 1) {
+            let mut h_acc = vec![0.0f32; num_leaves * num_nodes_next];
+            let mut n_acc = vec![0u32; num_leaves * num_nodes_next];
+            for i in 0..routing_index.num_samples {
+                let l = routing_index.get_leaf(i, t) as usize;
+                let u = routing_index.get_leaf(i, t + 1) as usize;
+                if l < num_leaves && u < num_nodes_next {
+                    let idx = l * num_nodes_next + u;
+                    h_acc[idx] += hessians.get(i).copied().unwrap_or(1.0);
+                    n_acc[idx] += 1;
+                }
+            }
+            let mut entries = Vec::new();
+            for l in 0..num_leaves {
+                for u in 0..num_nodes_next {
+                    let idx = l * num_nodes_next + u;
+                    if n_acc[idx] > 0 {
+                        entries.push(CoRoutingEntry {
+                            leaf_t: l as u16,
+                            node_u: u as u16,
+                            h_cross: h_acc[idx],
+                            n_cross: n_acc[idx],
+                        });
+                    }
+                }
+            }
+            transitions.push(entries);
+        }
+        Self { transitions }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_sparse_corouting_tensor_matches_scan() {
+        let mut idx = InvertedLeafRoutingIndex::new(6, 2);
+        let pairs = [(0, 1), (0, 1), (1, 2), (2, 0), (2, 2), (3, 1)];
+        for (i, &(lt, ln)) in pairs.iter().enumerate() {
+            idx.set_leaf(i, 0, lt);
+            idx.set_leaf(i, 1, ln);
+        }
+        let hessians = vec![1.0f32; 6];
+        let tensor = SparseCoRoutingTensor::materialize(&idx, &hessians, 4, 4);
+        assert_eq!(tensor.transitions.len(), 1);
+        assert_eq!(tensor.transitions[0].len(), 5);
+
+        let prop = ResidualPropagator::new(0.1, false);
+        let delta_w = vec![0.05f32, -0.02, 0.0, 0.01];
+        let mut tree_a = DecisionTree::new(2);
+        let mut tree_b = DecisionTree::new(2);
+        for n in &mut tree_a.nodes { n.node_sample_count = 1; n.g_left[0] = 1.0; n.g_left[1] = 0.5; }
+        for n in &mut tree_b.nodes { n.node_sample_count = 1; n.g_left[0] = 1.0; n.g_left[1] = 0.5; }
+
+        let (err_scan, flush_scan) = prop.propagate_residuals(&idx, 0, 1, &delta_w, &mut tree_a);
+        let (err_tensor, flush_tensor) = prop.propagate_from_tensor(&tensor, 0, &delta_w, &mut tree_b);
+        assert!((err_scan - err_tensor).abs() < 1e-7);
+        assert_eq!(flush_scan, flush_tensor);
+    }
 }

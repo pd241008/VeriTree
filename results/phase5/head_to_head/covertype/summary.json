@@ -1,0 +1,343 @@
+{
+  "dataset": "covertype",
+  "meta": {
+    "original_n": 581012,
+    "num_samples": 250000,
+    "num_features": 54,
+    "subsampled": true,
+    "task": "multiclass",
+    "skip_rows": 0
+  },
+  "num_seeds": 5,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "veritree_m10_us_mean": 1135.312,
+  "veritree_m10_us_std": 129.34427090520867,
+  "seed_results": [
+    {
+      "seed": 0,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 25.941215,
+        "base_metric": 0.909921,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 934.65,
+            "unlearned_metric": 0.90992,
+            "delta_metric": 1e-06,
+            "l1_pct": 57.69,
+            "l2_pct": 3.94,
+            "raw_pct": 38.37
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 31638.58,
+            "unlearned_metric": 0.909802,
+            "delta_metric": 0.000119,
+            "l1_pct": 3.09,
+            "l2_pct": 0.64,
+            "raw_pct": 96.27
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 138385.64,
+            "unlearned_metric": 0.909397,
+            "delta_metric": 0.000524,
+            "l1_pct": 0.8,
+            "l2_pct": 0.46,
+            "raw_pct": 98.74
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "xgboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "catboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "histgb": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "deltaboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "leafrefit": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 23.819619,
+        "base_metric": 0.910875,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 1145.53,
+            "unlearned_metric": 0.910879,
+            "delta_metric": -4e-06,
+            "l1_pct": 53.43,
+            "l2_pct": 4.52,
+            "raw_pct": 42.05
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 25243.11,
+            "unlearned_metric": 0.91072,
+            "delta_metric": 0.000155,
+            "l1_pct": 2.46,
+            "l2_pct": 0.66,
+            "raw_pct": 96.88
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 230328.66,
+            "unlearned_metric": 0.910472,
+            "delta_metric": 0.000403,
+            "l1_pct": 0.56,
+            "l2_pct": 0.27,
+            "raw_pct": 99.16
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "xgboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "catboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "histgb": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "deltaboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "leafrefit": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 19.723554,
+        "base_metric": 0.910141,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 1131.23,
+            "unlearned_metric": 0.910139,
+            "delta_metric": 2e-06,
+            "l1_pct": 54.68,
+            "l2_pct": 4.37,
+            "raw_pct": 40.95
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 75646.36,
+            "unlearned_metric": 0.910014,
+            "delta_metric": 0.000127,
+            "l1_pct": 2.84,
+            "l2_pct": 0.79,
+            "raw_pct": 96.37
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 164923.73,
+            "unlearned_metric": 0.909804,
+            "delta_metric": 0.000337,
+            "l1_pct": 0.77,
+            "l2_pct": 0.21,
+            "raw_pct": 99.02
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "xgboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "catboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "histgb": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "deltaboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "leafrefit": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 24.150968,
+        "base_metric": 0.90917,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 1342.9,
+            "unlearned_metric": 0.90917,
+            "delta_metric": -0.0,
+            "l1_pct": 57.47,
+            "l2_pct": 3.87,
+            "raw_pct": 38.66
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 36658.68,
+            "unlearned_metric": 0.909075,
+            "delta_metric": 9.5e-05,
+            "l1_pct": 3.39,
+            "l2_pct": 0.31,
+            "raw_pct": 96.29
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 231472.18,
+            "unlearned_metric": 0.908587,
+            "delta_metric": 0.000583,
+            "l1_pct": 1.12,
+            "l2_pct": 0.11,
+            "raw_pct": 98.76
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "xgboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "catboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "histgb": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "deltaboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "leafrefit": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 23.985913,
+        "base_metric": 0.910038,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 1122.25,
+            "unlearned_metric": 0.910039,
+            "delta_metric": -1e-06,
+            "l1_pct": 56.36,
+            "l2_pct": 3.94,
+            "raw_pct": 39.7
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 37670.47,
+            "unlearned_metric": 0.909944,
+            "delta_metric": 9.4e-05,
+            "l1_pct": 2.79,
+            "l2_pct": 0.91,
+            "raw_pct": 96.31
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 165523.54,
+            "unlearned_metric": 0.909651,
+            "delta_metric": 0.000388,
+            "l1_pct": 0.82,
+            "l2_pct": 0.38,
+            "raw_pct": 98.8
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "xgboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "catboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "histgb": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "deltaboost": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        },
+        "leafrefit": {
+          "skipped": true,
+          "reason": "multi_class must be in ('ovo', 'ovr')"
+        }
+      }
+    }
+  ]
+}

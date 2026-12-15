@@ -11,7 +11,7 @@ pub mod telemetry;
 pub use inverted_index::InvertedLeafRoutingIndex;
 pub use trainer::{BinnedDataset, DecisionTree, HistogramTrainer, SplitSensitivityRingBuffer, TreeConfig};
 pub use layer1_cert::{check_layer1_invariance, update_leaf_weight_exact, CertResult};
-pub use layer2_quasiml::{classify_runner_up_transition, cross_feature_partition, ResidualPropagator, TransitionKind};
+pub use layer2_quasiml::{classify_runner_up_transition, cross_feature_partition, ResidualPropagator, SparseCoRoutingTensor, TransitionKind};
 pub use layer3_security::{eval_shadow_lmo, audit_tree_margins};
 pub use telemetry::{Telemetry, TelemetrySample, assert_ieee754_determinism};
 
@@ -20,6 +20,7 @@ pub struct VeriTreeEnsemble {
     pub config: TreeConfig,
     pub trees: Vec<DecisionTree>,
     pub routing_index: InvertedLeafRoutingIndex,
+    pub corouting_tensor: Option<SparseCoRoutingTensor>,
     pub is_squared_error: bool,
 }
 
@@ -35,6 +36,7 @@ impl VeriTreeEnsemble {
             config,
             trees,
             routing_index,
+            corouting_tensor: None,
             is_squared_error,
         }
     }
@@ -59,6 +61,16 @@ impl VeriTreeEnsemble {
                 }
             }
         }
+
+        // Materialize precomputed sparse Leaf Co-Routing Hessian & Count Tensor (O(T * L^2))
+        let num_leaves = 1 << self.config.max_depth;
+        let num_nodes_next = self.trees.first().map(|t| t.nodes.len()).unwrap_or(0);
+        self.corouting_tensor = Some(SparseCoRoutingTensor::materialize(
+            &self.routing_index,
+            &dataset.hessians,
+            num_leaves,
+            num_nodes_next,
+        ));
     }
 
     /// Unlearns a deletion batch with Quasi-ML cascade suppression
@@ -90,13 +102,17 @@ impl VeriTreeEnsemble {
 
             if has_shift && t + 1 < self.trees.len() {
                 let mut next_tree = self.trees[t + 1].clone();
-                let (_err, needs_flush) = propagator.propagate_residuals(
-                    &self.routing_index,
-                    t,
-                    t + 1,
-                    &delta_w,
-                    &mut next_tree,
-                );
+                let (_err, needs_flush) = if let Some(ref tensor) = self.corouting_tensor {
+                    propagator.propagate_from_tensor(tensor, t, &delta_w, &mut next_tree)
+                } else {
+                    propagator.propagate_residuals(
+                        &self.routing_index,
+                        t,
+                        t + 1,
+                        &delta_w,
+                        &mut next_tree,
+                    )
+                };
 
                 if !needs_flush {
                     layer2_resolved += 1;
