@@ -3,12 +3,12 @@
   "n_train": 200000,
   "n_test": 50000,
   "veritree": {
-    "fit_time_s": 11.105714,
+    "fit_time_s": 11.003436,
     "base_metric": 0.976891,
     "batches": [
       {
         "m_v": 10,
-        "unlearn_us": 416.78,
+        "unlearn_us": 519.94,
         "unlearned_metric": 0.976891,
         "delta_metric": -0.0,
         "l1_pct": 46.07,
@@ -17,7 +17,7 @@
       },
       {
         "m_v": 2000,
-        "unlearn_us": 19062.41,
+        "unlearn_us": 23990.51,
         "unlearned_metric": 0.96104,
         "delta_metric": 0.015852,
         "l1_pct": 0.0,
@@ -26,7 +26,7 @@
       },
       {
         "m_v": 10000,
-        "unlearn_us": 108488.71,
+        "unlearn_us": 93797.09,
         "unlearned_metric": 0.50004,
         "delta_metric": 0.476851,
         "l1_pct": 0.0,
@@ -37,34 +37,36 @@
   },
   "baselines": {
     "lightgbm": {
-      "train_time_s": 3.024000512999919,
+      "train_time_s": 2.815894938999918,
       "metric": 0.2861294067485686
     },
     "xgboost": {
-      "train_time_s": 4.085827932998654,
+      "train_time_s": 3.0690362969999114,
       "metric": 0.9999996897395953
     },
     "catboost": {
-      "train_time_s": 6.801434988999972,
+      "train_time_s": 4.758523349000825,
       "metric": 0.9963739571021258
     },
     "histgb": {
-      "train_time_s": 1.1575556469997537,
+      "train_time_s": 0.8698910049988626,
       "metric": 0.8349208988882173
     },
     "deltaboost": {
-      "train_time_s": 24.852297751998776,
-      "metric": 0.9796153078287756,
-      "unlearn_time_s": 27.292082849999133,
-      "unlearned_metric": 0.9657219626305896,
-      "retrained_trees": 100,
-      "total_trees": 100
+      "train_time_s": 1.1290901459997258,
+      "metric": 0.994874320823353,
+      "base_test_metric": 0.9781725403774653,
+      "unlearn_time_s": 0.42628549999972165,
+      "unlearned_metric": 0.9780080254078993,
+      "retrained_trees": 80,
+      "total_trees": 200
     },
     "leafrefit": {
-      "train_time_s": 3.080557814000713,
-      "metric": 0.2861294067485686,
-      "unlearn_time_s": 2.9557252190006693,
-      "unlearned_metric": 0.7698595848236119,
+      "train_time_s": 2.7229539749987453,
+      "metric": 1.0,
+      "base_test_metric": 0.9840281419589774,
+      "unlearn_time_s": 1.4947680240002228,
+      "unlearned_metric": 0.9840281419589774,
       "retrained_trees": 0,
       "total_trees": 100
     }

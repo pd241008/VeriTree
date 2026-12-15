@@ -16,20 +16,20 @@
     3,
     4
   ],
-  "veritree_m10_us_mean": 1135.312,
-  "veritree_m10_us_std": 129.34427090520867,
+  "veritree_m10_us_mean": 1024.944,
+  "veritree_m10_us_std": 411.7835595844011,
   "seed_results": [
     {
       "seed": 0,
       "n_train": 200000,
       "n_test": 50000,
       "veritree": {
-        "fit_time_s": 25.941215,
+        "fit_time_s": 13.279465,
         "base_metric": 0.909921,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 934.65,
+            "unlearn_us": 631.34,
             "unlearned_metric": 0.90992,
             "delta_metric": 1e-06,
             "l1_pct": 57.69,
@@ -38,7 +38,7 @@
           },
           {
             "m_v": 2000,
-            "unlearn_us": 31638.58,
+            "unlearn_us": 18538.86,
             "unlearned_metric": 0.909802,
             "delta_metric": 0.000119,
             "l1_pct": 3.09,
@@ -47,7 +47,7 @@
           },
           {
             "m_v": 10000,
-            "unlearn_us": 138385.64,
+            "unlearn_us": 91008.32,
             "unlearned_metric": 0.909397,
             "delta_metric": 0.000524,
             "l1_pct": 0.8,
@@ -58,28 +58,38 @@
       },
       "baselines": {
         "lightgbm": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 5.992915919001462,
+          "metric": 0.81355
         },
         "xgboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 28.843615051999222,
+          "metric": 0.793475
         },
         "catboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 16.529114038001353,
+          "metric": 0.74857
         },
         "histgb": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 17.223188044999915,
+          "metric": 0.7826
         },
         "deltaboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 1.7280903150003724,
+          "metric": 0.74369,
+          "base_test_metric": 0.74352,
+          "unlearn_time_s": 0.5969261780010129,
+          "unlearned_metric": 0.7434,
+          "retrained_trees": 80,
+          "total_trees": 200
         },
         "leafrefit": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 10.215626593000707,
+          "metric": 0.81287,
+          "base_test_metric": 0.80038,
+          "unlearn_time_s": 19.47649224399902,
+          "unlearned_metric": 0.77676,
+          "retrained_trees": 0,
+          "total_trees": 100
         }
       }
     },
@@ -88,12 +98,12 @@
       "n_train": 200000,
       "n_test": 50000,
       "veritree": {
-        "fit_time_s": 23.819619,
+        "fit_time_s": 20.916298,
         "base_metric": 0.910875,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 1145.53,
+            "unlearn_us": 1712.67,
             "unlearned_metric": 0.910879,
             "delta_metric": -4e-06,
             "l1_pct": 53.43,
@@ -102,7 +112,7 @@
           },
           {
             "m_v": 2000,
-            "unlearn_us": 25243.11,
+            "unlearn_us": 22859.57,
             "unlearned_metric": 0.91072,
             "delta_metric": 0.000155,
             "l1_pct": 2.46,
@@ -111,7 +121,7 @@
           },
           {
             "m_v": 10000,
-            "unlearn_us": 230328.66,
+            "unlearn_us": 119746.37,
             "unlearned_metric": 0.910472,
             "delta_metric": 0.000403,
             "l1_pct": 0.56,
@@ -122,28 +132,38 @@
       },
       "baselines": {
         "lightgbm": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 7.738015810999059,
+          "metric": 0.813265
         },
         "xgboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 20.408378780999556,
+          "metric": 0.793415
         },
         "catboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 16.539892605000205,
+          "metric": 0.752305
         },
         "histgb": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 4.726256873000239,
+          "metric": 0.746445
         },
         "deltaboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 1.774103579000439,
+          "metric": 0.743245,
+          "base_test_metric": 0.74068,
+          "unlearn_time_s": 0.5491069260006043,
+          "unlearned_metric": 0.74028,
+          "retrained_trees": 70,
+          "total_trees": 200
         },
         "leafrefit": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 6.346041499000421,
+          "metric": 0.81438,
+          "base_test_metric": 0.80336,
+          "unlearn_time_s": 11.619764285998826,
+          "unlearned_metric": 0.78164,
+          "retrained_trees": 0,
+          "total_trees": 100
         }
       }
     },
@@ -152,12 +172,12 @@
       "n_train": 200000,
       "n_test": 50000,
       "veritree": {
-        "fit_time_s": 19.723554,
+        "fit_time_s": 15.05706,
         "base_metric": 0.910141,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 1131.23,
+            "unlearn_us": 702.72,
             "unlearned_metric": 0.910139,
             "delta_metric": 2e-06,
             "l1_pct": 54.68,
@@ -166,7 +186,7 @@
           },
           {
             "m_v": 2000,
-            "unlearn_us": 75646.36,
+            "unlearn_us": 19083.77,
             "unlearned_metric": 0.910014,
             "delta_metric": 0.000127,
             "l1_pct": 2.84,
@@ -175,7 +195,7 @@
           },
           {
             "m_v": 10000,
-            "unlearn_us": 164923.73,
+            "unlearn_us": 91262.44,
             "unlearned_metric": 0.909804,
             "delta_metric": 0.000337,
             "l1_pct": 0.77,
@@ -186,28 +206,38 @@
       },
       "baselines": {
         "lightgbm": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 6.4000002140001016,
+          "metric": 0.814305
         },
         "xgboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 16.262948002000485,
+          "metric": 0.79368
         },
         "catboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 13.464331577999474,
+          "metric": 0.75128
         },
         "histgb": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 20.304697588000636,
+          "metric": 0.7919
         },
         "deltaboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 1.4117175980009051,
+          "metric": 0.74415,
+          "base_test_metric": 0.74452,
+          "unlearn_time_s": 0.7221236540008249,
+          "unlearned_metric": 0.74442,
+          "retrained_trees": 100,
+          "total_trees": 200
         },
         "leafrefit": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 6.858699118000004,
+          "metric": 0.81132,
+          "base_test_metric": 0.8006,
+          "unlearn_time_s": 11.282078005000585,
+          "unlearned_metric": 0.77662,
+          "retrained_trees": 0,
+          "total_trees": 100
         }
       }
     },
@@ -216,12 +246,12 @@
       "n_train": 200000,
       "n_test": 50000,
       "veritree": {
-        "fit_time_s": 24.150968,
+        "fit_time_s": 16.573916,
         "base_metric": 0.90917,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 1342.9,
+            "unlearn_us": 1279.53,
             "unlearned_metric": 0.90917,
             "delta_metric": -0.0,
             "l1_pct": 57.47,
@@ -230,7 +260,7 @@
           },
           {
             "m_v": 2000,
-            "unlearn_us": 36658.68,
+            "unlearn_us": 23408.4,
             "unlearned_metric": 0.909075,
             "delta_metric": 9.5e-05,
             "l1_pct": 3.39,
@@ -239,7 +269,7 @@
           },
           {
             "m_v": 10000,
-            "unlearn_us": 231472.18,
+            "unlearn_us": 112163.72,
             "unlearned_metric": 0.908587,
             "delta_metric": 0.000583,
             "l1_pct": 1.12,
@@ -250,28 +280,38 @@
       },
       "baselines": {
         "lightgbm": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 6.9870572370000446,
+          "metric": 0.81182
         },
         "xgboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 16.68814521099921,
+          "metric": 0.794205
         },
         "catboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 13.581128854999406,
+          "metric": 0.75067
         },
         "histgb": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 27.840158806000545,
+          "metric": 0.798175
         },
         "deltaboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 1.567806973000188,
+          "metric": 0.74421,
+          "base_test_metric": 0.74016,
+          "unlearn_time_s": 0.5780936410010327,
+          "unlearned_metric": 0.74008,
+          "retrained_trees": 80,
+          "total_trees": 200
         },
         "leafrefit": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 6.612712739000926,
+          "metric": 0.8138,
+          "base_test_metric": 0.80006,
+          "unlearn_time_s": 13.861091004000627,
+          "unlearned_metric": 0.77918,
+          "retrained_trees": 0,
+          "total_trees": 100
         }
       }
     },
@@ -280,12 +320,12 @@
       "n_train": 200000,
       "n_test": 50000,
       "veritree": {
-        "fit_time_s": 23.985913,
+        "fit_time_s": 18.36365,
         "base_metric": 0.910038,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 1122.25,
+            "unlearn_us": 798.46,
             "unlearned_metric": 0.910039,
             "delta_metric": -1e-06,
             "l1_pct": 56.36,
@@ -294,7 +334,7 @@
           },
           {
             "m_v": 2000,
-            "unlearn_us": 37670.47,
+            "unlearn_us": 20374.28,
             "unlearned_metric": 0.909944,
             "delta_metric": 9.4e-05,
             "l1_pct": 2.79,
@@ -303,7 +343,7 @@
           },
           {
             "m_v": 10000,
-            "unlearn_us": 165523.54,
+            "unlearn_us": 107433.54,
             "unlearned_metric": 0.909651,
             "delta_metric": 0.000388,
             "l1_pct": 0.82,
@@ -314,28 +354,38 @@
       },
       "baselines": {
         "lightgbm": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 9.681287780000275,
+          "metric": 0.80366
         },
         "xgboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 18.984628004000115,
+          "metric": 0.79426
         },
         "catboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 16.63200193299963,
+          "metric": 0.75155
         },
         "histgb": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 22.671233294999183,
+          "metric": 0.7964
         },
         "deltaboost": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 2.072578395000164,
+          "metric": 0.74475,
+          "base_test_metric": 0.74016,
+          "unlearn_time_s": 0.7604772710001271,
+          "unlearned_metric": 0.74036,
+          "retrained_trees": 90,
+          "total_trees": 200
         },
         "leafrefit": {
-          "skipped": true,
-          "reason": "multi_class must be in ('ovo', 'ovr')"
+          "train_time_s": 8.263370470000154,
+          "metric": 0.812135,
+          "base_test_metric": 0.79964,
+          "unlearn_time_s": 12.410390858000028,
+          "unlearned_metric": 0.77894,
+          "retrained_trees": 0,
+          "total_trees": 100
         }
       }
     }

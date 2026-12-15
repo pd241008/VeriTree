@@ -1,0 +1,393 @@
+{
+  "dataset": "yearpredictionmsd",
+  "meta": {
+    "original_n": 515345,
+    "num_samples": 250000,
+    "num_features": 90,
+    "subsampled": true,
+    "task": "regression",
+    "skip_rows": 0
+  },
+  "num_seeds": 5,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "veritree_m10_us_mean": 1762.114,
+  "veritree_m10_us_std": 279.9276519817218,
+  "seed_results": [
+    {
+      "seed": 0,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 61.601639,
+        "base_metric": 0.315006,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 2289.62,
+            "unlearned_metric": 0.315004,
+            "delta_metric": 2e-06,
+            "l1_pct": 61.15,
+            "l2_pct": 0.0,
+            "raw_pct": 38.85
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 29022.96,
+            "unlearned_metric": 0.315184,
+            "delta_metric": -0.000179,
+            "l1_pct": 3.48,
+            "l2_pct": 0.0,
+            "raw_pct": 96.52
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 164354.15,
+            "unlearned_metric": 0.315565,
+            "delta_metric": -0.00056,
+            "l1_pct": 0.93,
+            "l2_pct": 0.0,
+            "raw_pct": 99.07
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "train_time_s": 10.67264476100172,
+          "metric": 0.347662091255188
+        },
+        "xgboost": {
+          "train_time_s": 12.179234664999967,
+          "metric": 0.3753851652145386
+        },
+        "catboost": {
+          "train_time_s": 13.065527434000614,
+          "metric": 0.29590362310409546
+        },
+        "histgb": {
+          "train_time_s": 11.790339851000681,
+          "metric": 0.3476678133010864
+        },
+        "deltaboost": {
+          "train_time_s": 5.884438578999834,
+          "metric": 0.22654807567596436,
+          "base_test_metric": 0.21863526105880737,
+          "unlearn_time_s": 2.102326201998949,
+          "unlearned_metric": 0.21873217821121216,
+          "retrained_trees": 80,
+          "total_trees": 200
+        },
+        "leafrefit": {
+          "train_time_s": 10.632237417999931,
+          "metric": 0.34823477268218994,
+          "base_test_metric": 0.3109923005104065,
+          "unlearn_time_s": 2.1717556749990763,
+          "unlearned_metric": 0.3109917640686035,
+          "retrained_trees": 0,
+          "total_trees": 100
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 52.636077,
+        "base_metric": 0.316426,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 1667.88,
+            "unlearned_metric": 0.316426,
+            "delta_metric": 0.0,
+            "l1_pct": 65.06,
+            "l2_pct": 0.0,
+            "raw_pct": 34.94
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 25944.11,
+            "unlearned_metric": 0.316543,
+            "delta_metric": -0.000118,
+            "l1_pct": 4.88,
+            "l2_pct": 0.0,
+            "raw_pct": 95.12
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 130489.72,
+            "unlearned_metric": 0.316597,
+            "delta_metric": -0.000171,
+            "l1_pct": 0.64,
+            "l2_pct": 0.02,
+            "raw_pct": 99.34
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "train_time_s": 8.773101535000023,
+          "metric": 0.34884387254714966
+        },
+        "xgboost": {
+          "train_time_s": 9.7135561340001,
+          "metric": 0.37531810998916626
+        },
+        "catboost": {
+          "train_time_s": 8.479543267998451,
+          "metric": 0.2965328097343445
+        },
+        "histgb": {
+          "train_time_s": 7.892520936000437,
+          "metric": 0.34833455085754395
+        },
+        "deltaboost": {
+          "train_time_s": 4.091739773999507,
+          "metric": 0.22615385055541992,
+          "base_test_metric": 0.22283440828323364,
+          "unlearn_time_s": 1.4119415759996627,
+          "unlearned_metric": 0.2228250503540039,
+          "retrained_trees": 70,
+          "total_trees": 200
+        },
+        "leafrefit": {
+          "train_time_s": 13.276644489000319,
+          "metric": 0.3476943373680115,
+          "base_test_metric": 0.3126458525657654,
+          "unlearn_time_s": 2.4654792650017043,
+          "unlearned_metric": 0.3126465082168579,
+          "retrained_trees": 0,
+          "total_trees": 100
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 58.919833,
+        "base_metric": 0.318688,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 1755.77,
+            "unlearned_metric": 0.318686,
+            "delta_metric": 2e-06,
+            "l1_pct": 62.08,
+            "l2_pct": 0.0,
+            "raw_pct": 37.92
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 24853.68,
+            "unlearned_metric": 0.319034,
+            "delta_metric": -0.000346,
+            "l1_pct": 5.39,
+            "l2_pct": 0.0,
+            "raw_pct": 94.61
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 116331.71,
+            "unlearned_metric": 0.319736,
+            "delta_metric": -0.001048,
+            "l1_pct": 0.5,
+            "l2_pct": 0.0,
+            "raw_pct": 99.5
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "train_time_s": 9.220980154001154,
+          "metric": 0.34796011447906494
+        },
+        "xgboost": {
+          "train_time_s": 12.086677453000448,
+          "metric": 0.3744921088218689
+        },
+        "catboost": {
+          "train_time_s": 8.325346534998971,
+          "metric": 0.2955055832862854
+        },
+        "histgb": {
+          "train_time_s": 7.258813141999781,
+          "metric": 0.34663474559783936
+        },
+        "deltaboost": {
+          "train_time_s": 3.8393233730002976,
+          "metric": 0.22542840242385864,
+          "base_test_metric": 0.22209405899047852,
+          "unlearn_time_s": 1.9273616799982847,
+          "unlearned_metric": 0.22208178043365479,
+          "retrained_trees": 100,
+          "total_trees": 200
+        },
+        "leafrefit": {
+          "train_time_s": 7.832765163999284,
+          "metric": 0.34742218255996704,
+          "base_test_metric": 0.3151148557662964,
+          "unlearn_time_s": 1.6835034110008564,
+          "unlearned_metric": 0.31511205434799194,
+          "retrained_trees": 0,
+          "total_trees": 100
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 51.08248,
+        "base_metric": 0.314179,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 1466.55,
+            "unlearned_metric": 0.314182,
+            "delta_metric": -3e-06,
+            "l1_pct": 64.33,
+            "l2_pct": 0.0,
+            "raw_pct": 35.67
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 22544.97,
+            "unlearned_metric": 0.314269,
+            "delta_metric": -9e-05,
+            "l1_pct": 4.37,
+            "l2_pct": 0.0,
+            "raw_pct": 95.63
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 114121.68,
+            "unlearned_metric": 0.314213,
+            "delta_metric": -3.3e-05,
+            "l1_pct": 0.65,
+            "l2_pct": 0.0,
+            "raw_pct": 99.35
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "train_time_s": 10.60332902600203,
+          "metric": 0.3492354154586792
+        },
+        "xgboost": {
+          "train_time_s": 11.634920509000949,
+          "metric": 0.37541890144348145
+        },
+        "catboost": {
+          "train_time_s": 9.13432542100054,
+          "metric": 0.2963132858276367
+        },
+        "histgb": {
+          "train_time_s": 8.62125259500317,
+          "metric": 0.3485948443412781
+        },
+        "deltaboost": {
+          "train_time_s": 4.137043038997945,
+          "metric": 0.22610020637512207,
+          "base_test_metric": 0.22034978866577148,
+          "unlearn_time_s": 1.6962430760031566,
+          "unlearned_metric": 0.2205183506011963,
+          "retrained_trees": 80,
+          "total_trees": 200
+        },
+        "leafrefit": {
+          "train_time_s": 10.558219804002874,
+          "metric": 0.34871137142181396,
+          "base_test_metric": 0.31094831228256226,
+          "unlearn_time_s": 2.1325948080011585,
+          "unlearned_metric": 0.3109516501426697,
+          "retrained_trees": 0,
+          "total_trees": 100
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "n_train": 200000,
+      "n_test": 50000,
+      "veritree": {
+        "fit_time_s": 51.40825,
+        "base_metric": 0.316182,
+        "batches": [
+          {
+            "m_v": 10,
+            "unlearn_us": 1630.75,
+            "unlearned_metric": 0.316183,
+            "delta_metric": -2e-06,
+            "l1_pct": 66.45,
+            "l2_pct": 0.0,
+            "raw_pct": 33.55
+          },
+          {
+            "m_v": 2000,
+            "unlearn_us": 24210.71,
+            "unlearned_metric": 0.316471,
+            "delta_metric": -0.000289,
+            "l1_pct": 4.38,
+            "l2_pct": 0.0,
+            "raw_pct": 95.62
+          },
+          {
+            "m_v": 10000,
+            "unlearn_us": 110590.36,
+            "unlearned_metric": 0.316702,
+            "delta_metric": -0.00052,
+            "l1_pct": 0.53,
+            "l2_pct": 0.02,
+            "raw_pct": 99.46
+          }
+        ]
+      },
+      "baselines": {
+        "lightgbm": {
+          "train_time_s": 9.241772278997814,
+          "metric": 0.34851348400115967
+        },
+        "xgboost": {
+          "train_time_s": 10.230701487998886,
+          "metric": 0.37532150745391846
+        },
+        "catboost": {
+          "train_time_s": 8.624575395999273,
+          "metric": 0.29656654596328735
+        },
+        "histgb": {
+          "train_time_s": 8.158927853997739,
+          "metric": 0.3474094271659851
+        },
+        "deltaboost": {
+          "train_time_s": 4.036656792999565,
+          "metric": 0.2264246940612793,
+          "base_test_metric": 0.2199082374572754,
+          "unlearn_time_s": 1.836459381000168,
+          "unlearned_metric": 0.21966630220413208,
+          "retrained_trees": 90,
+          "total_trees": 200
+        },
+        "leafrefit": {
+          "train_time_s": 8.414925331999257,
+          "metric": 0.34795892238616943,
+          "base_test_metric": 0.30966246128082275,
+          "unlearn_time_s": 1.7770473340024182,
+          "unlearned_metric": 0.30966275930404663,
+          "retrained_trees": 0,
+          "total_trees": 100
+        }
+      }
+    }
+  ]
+}
