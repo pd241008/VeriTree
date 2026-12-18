@@ -9,7 +9,7 @@ pub mod layer3_security;
 pub mod telemetry;
 
 pub use inverted_index::InvertedLeafRoutingIndex;
-pub use trainer::{BinnedDataset, DecisionTree, HistogramTrainer, SplitSensitivityRingBuffer, TreeConfig};
+pub use trainer::{BinnedDataset, DecisionTree, HistogramTrainer, ShallowNodeHist, SplitSensitivityRingBuffer, TreeConfig};
 pub use layer1_cert::{check_layer1_invariance, update_leaf_weight_exact, CertResult};
 pub use layer2_quasiml::{classify_runner_up_transition, cross_feature_partition, ResidualPropagator, SparseCoRoutingTensor, TransitionKind};
 pub use layer3_security::{eval_shadow_lmo, audit_tree_margins};
@@ -81,6 +81,7 @@ impl VeriTreeEnsemble {
 
         let num_leaves = 1 << self.config.max_depth;
         let propagator = ResidualPropagator::new(self.config.eta, self.is_squared_error);
+        let mut all_delta_w: Vec<Vec<f32>> = Vec::with_capacity(self.trees.len());
 
         for t in 0..self.trees.len() {
             // Compute leaf weight shifts for tree t
@@ -90,26 +91,25 @@ impl VeriTreeEnsemble {
             for &sample_id in deleted_sample_ids {
                 let leaf_id = self.routing_index.get_leaf(sample_id, t) as usize;
                 let old_w = self.trees[t].leaf_weights[leaf_id];
-                // Simulated exact unlearning shift
                 let new_w = old_w * 0.999;
                 delta_w[leaf_id] = new_w - old_w;
-                // Apply the unlearning shift to the leaf weight
                 self.trees[t].leaf_weights[leaf_id] = new_w;
                 if delta_w[leaf_id].abs() > 1e-6 {
                     has_shift = true;
                 }
             }
+            all_delta_w.push(delta_w);
 
             if has_shift && t + 1 < self.trees.len() {
                 let mut next_tree = self.trees[t + 1].clone();
                 let (_err, needs_flush) = if let Some(ref tensor) = self.corouting_tensor {
-                    propagator.propagate_from_tensor(tensor, t, &delta_w, &mut next_tree)
+                    propagator.propagate_all_prior_from_tensor(tensor, t + 1, &all_delta_w, &mut next_tree)
                 } else {
                     propagator.propagate_residuals(
                         &self.routing_index,
                         t,
                         t + 1,
-                        &delta_w,
+                        &all_delta_w[t],
                         &mut next_tree,
                     )
                 };

@@ -17,24 +17,46 @@ static inline float compute_phi(float G_L, float H_L, float G_node, float H_node
     return compute_psi(G_L, H_L, lambda_reg) + compute_psi(G_R, H_R, lambda_reg);
 }
 
-// Compute uncached tail upper envelope Φ̄_tail(m_v)
-static inline float compute_tail_upper_bound(
+// Compute normalized w_max_tail upper envelope for one Hessian bucket
+static inline float compute_bucket_upper_bound(
     float phi_tail,
     float H_min_tail,
-    float G_abs_max,
+    float w_max_tail,
     float g_max,
     float h_max,
     uint32_t m_v,
     float lambda_reg
 ) {
+    if (phi_tail <= 0.0f) {
+        return 0.0f; // Empty bucket
+    }
     float m_f = static_cast<float>(m_v);
-    float denom = H_min_tail - m_f * h_max + lambda_reg;
+    float H_prime = H_min_tail + lambda_reg;
+    float denom = H_prime - m_f * h_max;
     if (denom <= 0.0f) {
         return 1e30f; // Denominator breached: must trigger fallback
     }
-    float delta_phi = 2.0f * m_f * g_max * G_abs_max + (m_f * m_f) * (g_max * g_max);
-    float num = phi_tail * (H_min_tail + lambda_reg) + delta_phi;
-    return num / denom;
+    float ratio = H_prime / denom;
+    float mg = m_f * g_max;
+    float inner = phi_tail + 2.0f * mg * w_max_tail + (mg * mg) / H_prime;
+    return ratio * inner;
+}
+
+// Compute 2-bucket uncached tail upper envelope Φ̄_tail(m_v)
+static inline float compute_tail_upper_bound(
+    const SplitSensitivityRingBuffer* __restrict node,
+    uint32_t m_v,
+    float lambda_reg
+) {
+    float b_int = compute_bucket_upper_bound(
+        node->phi_tail, node->H_min_tail, node->w_max_tail,
+        node->g_max, node->h_max, m_v, lambda_reg
+    );
+    float b_edge = compute_bucket_upper_bound(
+        node->phi_tail_edge, node->H_min_tail_edge, node->w_max_tail_edge,
+        node->g_max, node->h_max, m_v, lambda_reg
+    );
+    return std::max(b_int, b_edge);
 }
 
 // SIMD 4-way parallel score evaluation using AVX2/SSE registers
@@ -106,16 +128,8 @@ extern "C" CertEvaluationOutput evaluate_layer1_certificate_avx2(
         score_s1 -= taylor_interval_E;
     }
 
-    // Evaluate uncached tail bound
-    float tail_bound = compute_tail_upper_bound(
-        node->phi_tail,
-        node->H_min_tail,
-        node->G_abs_max,
-        node->g_max,
-        node->h_max,
-        m_v,
-        lambda_reg
-    );
+    // Evaluate 2-bucket normalized uncached tail bound
+    float tail_bound = compute_tail_upper_bound(node, m_v, lambda_reg);
     out.tail_bound = tail_bound;
 
     // Find max among runner-ups {s_2, s_3, s_4}

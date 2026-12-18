@@ -23,16 +23,19 @@ struct alignas(64) SplitSensitivityRingBuffer {
     // Cache Line 1 (64 bytes): Parent totals, tail bounds & safe radius
     float    G_node;               // 4B: Total node gradient G_v
     float    H_node;               // 4B: Total node Hessian H_v
-    float    phi_tail;             // 4B: Uncached tail ceiling \Phi_{tail}
-    float    H_min_tail;           // 4B: Minimum Hessian across uncached bins
-    float    G_abs_max;            // 4B: |G|_{max} across uncached bins
+    float    phi_tail;             // 4B: Interior uncached tail ceiling \Phi_{tail}
+    float    H_min_tail;           // 4B: Interior minimum Hessian across uncached bins
+    float    w_max_tail;           // 4B: Interior max |G_C|/(H_C+\lambda) across uncached bins
     float    g_max;                // 4B: Max single-sample |g_i| in I_v
     float    h_max;                // 4B: Max single-sample h_i in I_v
     uint32_t safe_radius_m_star;   // 4B: Pre-certified safe deletion radius m_v^*
     int32_t  left_child_id;        // 4B: Pointer/index to left subtree
     int32_t  right_child_id;       // 4B: Pointer/index to right subtree
     uint32_t node_sample_count;    // 4B: |I_v|
-    uint8_t  reserved[20];         // 20B: Padding to exact 128-byte boundary
+    float    phi_tail_edge;        // 4B: Edge bucket (H_C < 0.1*H_v) tail ceiling
+    float    H_min_tail_edge;      // 4B: Edge bucket minimum Hessian
+    float    w_max_tail_edge;      // 4B: Edge bucket max |G_C|/(H_C+\lambda)
+    uint8_t  reserved[8];          // 8B: Padding to exact 128-byte boundary
 };
 
 static_assert(sizeof(SplitSensitivityRingBuffer) == 128, "Must occupy 2 L1 cache lines");

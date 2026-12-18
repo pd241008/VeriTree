@@ -23,7 +23,7 @@
         "skip_rows": 1
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 397.294
+      "veritree_m10_us_mean": 4917539.76
     },
     "nsl_kdd": {
       "meta": {
@@ -35,7 +35,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 276.28599999999994
+      "veritree_m10_us_mean": 652233.534
     },
     "diabetes": {
       "meta": {
@@ -47,7 +47,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 1065.35
+      "veritree_m10_us_mean": 4388635.665999999
     },
     "susy": {
       "meta": {
@@ -59,7 +59,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 826.452
+      "veritree_m10_us_mean": 2102071.2739999997
     },
     "california_housing": {
       "meta": {
@@ -71,7 +71,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 1015.542
+      "veritree_m10_us_mean": 157126.76400000002
     },
     "adult": {
       "meta": {
@@ -83,7 +83,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 837.9979999999999
+      "veritree_m10_us_mean": 236637.71599999996
     },
     "covertype": {
       "meta": {
@@ -95,7 +95,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 1024.944
+      "veritree_m10_us_mean": 12078468.372
     },
     "yearpredictionmsd": {
       "meta": {
@@ -107,7 +107,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 1762.114
+      "veritree_m10_us_mean": 16498763.848
     },
     "rta": {
       "meta": {
@@ -119,7 +119,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 204.49
+      "veritree_m10_us_mean": 18636.376000000004
     },
     "epsilon": {
       "meta": {
@@ -131,7 +131,7 @@
         "skip_rows": 0
       },
       "num_seeds": 5,
-      "veritree_m10_us_mean": 271.662
+      "veritree_m10_us_mean": 11676930.216
     }
   }
 }
