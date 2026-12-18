@@ -115,4 +115,45 @@ theorem theorem1_safe_radius_invariance
     m_v ≤ m_v_star := by
   exact h_within_radius
 
+/-- Normalized bucket uncached tail upper envelope (Equation 8 / Equation 22):
+    Φ̄_b(m_v) = ((H_min,b + λ) / (H_min,b - m_v * h_max + λ)) *
+               (Φ_tail,b + 2 * m_v * g_max * w_max,b + (m_v * g_max)² / (H_min,b + λ)) -/
+noncomputable def normalized_bucket_tail_ceiling
+    (phi_tail_b H_min_b lambda_reg m_v g_max w_max_b h_max : ℝ) : ℝ :=
+  let H_prime := H_min_b + lambda_reg
+  let den := H_prime - m_v * h_max
+  let inner := phi_tail_b + 2 * m_v * g_max * w_max_b + (m_v * g_max) ^ 2 / H_prime
+  (H_prime / den) * inner
+
+/-- 2-Bucket uncached tail ceiling: max over interior (min(H_L,H_R) ≥ 0.1*H_v) and edge buckets. -/
+noncomputable def two_bucket_tail_ceiling
+    (b_int b_edge : ℝ) : ℝ :=
+  max b_int b_edge
+
+/-- Lemma: normalized bucket tail ceiling dominates any uncached split score in bucket b. -/
+theorem normalized_bucket_tail_monotonicity_lemma
+    (phi_tail_b H_min_b lambda_reg m_v g_max w_max_b h_max phi_uncached : ℝ)
+    (h_uncached_le_tail : phi_uncached ≤ phi_tail_b)
+    (h_H_prime_pos : 0 < H_min_b + lambda_reg)
+    (h_admissible : 0 < H_min_b + lambda_reg - m_v * h_max)
+    (h_phi_tail_nonneg : 0 ≤ phi_tail_b)
+    (h_m_v_nonneg : 0 ≤ m_v)
+    (h_g_max_nonneg : 0 ≤ g_max)
+    (h_w_max_nonneg : 0 ≤ w_max_b)
+    (h_h_max_nonneg : 0 ≤ h_max) :
+    phi_uncached ≤ normalized_bucket_tail_ceiling phi_tail_b H_min_b lambda_reg m_v g_max w_max_b h_max := by
+  have h_H_prime_nonneg : 0 ≤ H_min_b + lambda_reg := le_of_lt h_H_prime_pos
+  have h_ratio_ge_one : 1 ≤ (H_min_b + lambda_reg) / (H_min_b + lambda_reg - m_v * h_max) := by
+    rw [one_le_div h_admissible]
+    have h_mh : 0 ≤ m_v * h_max := by positivity
+    linarith
+  have h_inner_ge_tail : phi_tail_b ≤ phi_tail_b + 2 * m_v * g_max * w_max_b + (m_v * g_max) ^ 2 / (H_min_b + lambda_reg) := by
+    have h_t1 : 0 ≤ 2 * m_v * g_max * w_max_b := by positivity
+    have h_t2 : 0 ≤ (m_v * g_max) ^ 2 / (H_min_b + lambda_reg) := by positivity
+    linarith
+  have h_prod : phi_tail_b ≤ normalized_bucket_tail_ceiling phi_tail_b H_min_b lambda_reg m_v g_max w_max_b h_max := by
+    unfold normalized_bucket_tail_ceiling
+    nlinarith
+  linarith
+
 end VeriTree

@@ -106,4 +106,28 @@ theorem exact_residual_flush_reset
   rw [h_squared]
   simp [third_derivative_bound]
 
+/-- Multi-Round Cauchy-Schwarz Bound over Active Prior Trees A_t ⊆ {1, ..., t}:
+    (∑_{s ∈ A_t} δ_s)^2 ≤ |A_t| * ∑_{s ∈ A_t} δ_s^2.
+    Ensures quadratic Taylor remainders across t boosting rounds remain sound
+    when multiplied by |A_t| ≤ t. -/
+theorem multi_round_cauchy_schwarz_sq
+    {ι : Type*} (A : Finset ι) (f : ι → ℝ) :
+    (∑ s ∈ A, f s) ^ 2 ≤ (A.card : ℝ) * ∑ s ∈ A, (f s) ^ 2 := by
+  exact sq_sum_le_card_mul_sum_sq
+
+/-- Multi-Round Taylor Remainder Bound (Gradient):
+    With |A_t| active prior rounds, multiplying the per-round squared shifts by |A_t|
+    soundly upper-bounds the cumulative quadratic remainder. -/
+noncomputable def multi_round_taylor_remainder_bound
+    (M_3 eta : ℝ) (active_rounds : ℕ) (active_leaf_variance_sum : ℝ) : ℝ :=
+  ((M_3 * (eta * eta) * (active_rounds : ℝ)) / 2) * active_leaf_variance_sum
+
+/-- Multi-Round Hessian Remainder Bound:
+    Combines the linear |Δw| sum (triangle inequality) with the |A_t|-scaled
+    quadratic (Δw)^2 sum (Cauchy-Schwarz). -/
+noncomputable def multi_round_hessian_remainder_bound
+    (M_3 M_4 eta : ℝ) (active_rounds : ℕ) (abs_shift_sum sq_shift_sum : ℝ) : ℝ :=
+  M_3 * eta * abs_shift_sum +
+    ((M_4 * (eta * eta) * (active_rounds : ℝ)) / 2) * sq_shift_sum
+
 end VeriTree
