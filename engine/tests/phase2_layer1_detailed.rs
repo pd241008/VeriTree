@@ -34,14 +34,14 @@ fn test_ring_buffer_default_all_zeroed() {
     assert_eq!(buf.h_node, 0.0);
     assert_eq!(buf.phi_tail, 0.0);
     assert_eq!(buf.h_min_tail, 1e6f32);
-    assert_eq!(buf.g_abs_max, 0.0);
+    assert_eq!(buf.w_max_tail, 0.0);
     assert_eq!(buf.g_max, 0.0);
     assert_eq!(buf.h_max, 0.0);
     assert_eq!(buf.safe_radius_m_star, 0);
     assert_eq!(buf.left_child_id, -1);
     assert_eq!(buf.right_child_id, -1);
     assert_eq!(buf.node_sample_count, 0);
-    assert_eq!(buf.reserved, [0u8; 20]);
+    assert_eq!(buf.reserved, [0u8; 8]);
 }
 
 /// ---- Phase 2 Step 2.3: Margin-Regularized Tie-Breaker ----
@@ -359,7 +359,7 @@ fn make_test_node() -> SplitSensitivityRingBuffer {
     node.h_node = 100.0;
     node.phi_tail = 10.0;
     node.h_min_tail = 10.0;
-    node.g_abs_max = 5.0;
+    node.w_max_tail = 0.05;
     node.g_max = 3.0;
     node.h_max = 2.0;
     node.safe_radius_m_star = 100;
