@@ -16,43 +16,34 @@
     3,
     4
   ],
-  "veritree_m10_us_mean": 271.662,
-  "veritree_m10_us_std": 45.22755858986864,
+  "veritree_m10_us_mean": 11676930.216,
+  "veritree_m10_us_std": 1009914.4855935591,
   "seed_results": [
     {
       "seed": 0,
       "n_train": 453,
       "n_test": 114,
       "veritree": {
-        "fit_time_s": 35.486713,
+        "fit_time_s": 8.879078,
         "base_metric": 0.656356,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 227.23,
+            "unlearn_us": 12257128.42,
             "unlearned_metric": 0.654817,
             "delta_metric": 0.001539,
-            "l1_pct": 3.69,
-            "l2_pct": 3.55,
-            "raw_pct": 92.77
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           },
           {
             "m_v": 4,
-            "unlearn_us": 131.78,
+            "unlearn_us": 11776892.59,
             "unlearned_metric": 0.656664,
             "delta_metric": -0.000308,
-            "l1_pct": 11.35,
-            "l2_pct": 8.37,
-            "raw_pct": 80.28
-          },
-          {
-            "m_v": 22,
-            "unlearn_us": 224.9,
-            "unlearned_metric": 0.657279,
-            "delta_metric": -0.000923,
-            "l1_pct": 0.14,
-            "l2_pct": 1.7,
-            "raw_pct": 98.16
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           }
         ]
       },
@@ -98,35 +89,26 @@
       "n_train": 453,
       "n_test": 114,
       "veritree": {
-        "fit_time_s": 34.891042,
+        "fit_time_s": 8.490728,
         "base_metric": 0.608033,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 235.46,
+            "unlearn_us": 11398621.33,
             "unlearned_metric": 0.610803,
             "delta_metric": -0.00277,
-            "l1_pct": 1.59,
-            "l2_pct": 3.46,
-            "raw_pct": 94.95
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           },
           {
             "m_v": 4,
-            "unlearn_us": 146.49,
+            "unlearn_us": 11090656.92,
             "unlearned_metric": 0.60988,
             "delta_metric": -0.001847,
-            "l1_pct": 13.85,
-            "l2_pct": 14.14,
-            "raw_pct": 72.01
-          },
-          {
-            "m_v": 22,
-            "unlearn_us": 255.41,
-            "unlearned_metric": 0.614497,
-            "delta_metric": -0.006464,
-            "l1_pct": 0.14,
-            "l2_pct": 0.14,
-            "raw_pct": 99.71
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           }
         ]
       },
@@ -172,35 +154,26 @@
       "n_train": 453,
       "n_test": 114,
       "veritree": {
-        "fit_time_s": 36.555283,
+        "fit_time_s": 8.573224,
         "base_metric": 0.572792,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 284.85,
+            "unlearn_us": 9824502.2,
             "unlearned_metric": 0.572484,
             "delta_metric": 0.000308,
-            "l1_pct": 1.59,
-            "l2_pct": 2.61,
-            "raw_pct": 95.8
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           },
           {
             "m_v": 4,
-            "unlearn_us": 140.28,
+            "unlearn_us": 10260655.4,
             "unlearned_metric": 0.574331,
             "delta_metric": -0.001539,
-            "l1_pct": 9.28,
-            "l2_pct": 10.29,
-            "raw_pct": 80.43
-          },
-          {
-            "m_v": 22,
-            "unlearn_us": 226.04,
-            "unlearned_metric": 0.568483,
-            "delta_metric": 0.004309,
-            "l1_pct": 0.14,
-            "l2_pct": 0.14,
-            "raw_pct": 99.71
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           }
         ]
       },
@@ -246,35 +219,26 @@
       "n_train": 453,
       "n_test": 114,
       "veritree": {
-        "fit_time_s": 34.921597,
+        "fit_time_s": 8.900676,
         "base_metric": 0.696984,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 257.98,
+            "unlearn_us": 12290991.83,
             "unlearned_metric": 0.695137,
             "delta_metric": 0.001847,
-            "l1_pct": 3.73,
-            "l2_pct": 2.3,
-            "raw_pct": 93.97
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           },
           {
             "m_v": 4,
-            "unlearn_us": 197.27,
+            "unlearn_us": 11999379.15,
             "unlearned_metric": 0.695445,
             "delta_metric": 0.001539,
-            "l1_pct": 9.47,
-            "l2_pct": 10.62,
-            "raw_pct": 79.91
-          },
-          {
-            "m_v": 22,
-            "unlearn_us": 278.91,
-            "unlearned_metric": 0.695137,
-            "delta_metric": 0.001847,
-            "l1_pct": 0.57,
-            "l2_pct": 0.57,
-            "raw_pct": 98.85
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           }
         ]
       },
@@ -320,35 +284,26 @@
       "n_train": 453,
       "n_test": 114,
       "veritree": {
-        "fit_time_s": 37.980792,
+        "fit_time_s": 9.527465,
         "base_metric": 0.683441,
         "batches": [
           {
             "m_v": 10,
-            "unlearn_us": 352.79,
+            "unlearn_us": 12613407.3,
             "unlearned_metric": 0.681594,
             "delta_metric": 0.001847,
-            "l1_pct": 2.56,
-            "l2_pct": 4.12,
-            "raw_pct": 93.32
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           },
           {
             "m_v": 4,
-            "unlearn_us": 203.83,
+            "unlearn_us": 12282982.57,
             "unlearned_metric": 0.682518,
             "delta_metric": 0.000923,
-            "l1_pct": 8.66,
-            "l2_pct": 11.51,
-            "raw_pct": 79.83
-          },
-          {
-            "m_v": 22,
-            "unlearn_us": 318.54,
-            "unlearned_metric": 0.680979,
-            "delta_metric": 0.002462,
-            "l1_pct": 0.43,
-            "l2_pct": 0.71,
-            "raw_pct": 98.86
+            "l1_pct": 0.0,
+            "l2_pct": 0.0,
+            "raw_pct": 100.0
           }
         ]
       },
